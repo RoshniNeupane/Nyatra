@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Lawyer Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+
+<!-- Navbar -->
+<nav class="bg-white shadow sticky top-0 z-50 border-b">
+  <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
+    <div class="flex items-center">
+      <img src="/uploads/logo.png" alt="Logo" class="h-10 w-10 mr-2"/>
+      <span class="text-2xl font-bold text-[#2F4F4F]">JusticeLaw</span>
+    </div>
+
+    <div
+              class="relative nav-item"
+              id="profileDropdownContainer"
+              th:if="${username}"
+            >
+              <button
+                id="profileDropdownButton"
+                type="button"
+                class="flex items-center focus:outline-none"
+              >
+                <img
+                  th:src="${profilePicUrl}"
+                  alt="Profile"
+                  class="profile-img rounded-circle object-cover"
+                  style="height: 40px; width: 40px; border-radius: 100%;"
+                />
+              </button>
+
+              <div
+                id="profileDropdownMenu"
+                class="dropdown-menu hidden absolute right-0 mt-2 w-48 bg-white rounded-circle shadow-lg py-1 ring-1 ring-black ring-opacity-5 z-50"
+                aria-labelledby="profileDropdownButton"
+              >
+                <div
+                  class="px-4 py-2 text-sm text-gray-700 font-semibold border-b"
+                >
+                  <span th:text="${username} ?: 'Customer'">Customer</span>
+                </div>
+                <a
+                  th:href="@{/settings}"
+                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                >
+                  <i class="fa-solid fa-gear me-2 w-4 inline-block"></i>Settings
+                </a>
+                <a
+                  th:href="@{/logout}"
+                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                >
+                  <i
+                    class="fa-solid fa-right-from-bracket me-2 w-4 inline-block"
+                  ></i
+                  >Logout
+                </a>
+              </div>
+            </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Dashboard Content -->
+<!--<main class="max-w-6xl mx-auto p-6">
+  <!-- Lawyer Profile -->
+  <!--<section class="bg-white p-6 rounded-lg shadow mb-6">
+    <h2 class="text-xl font-bold mb-4">Welcome, <span th:text="${lawyer.username}">Lawyer</span></h2>
+    <div class="flex items-center space-x-6">
+      <img th:src="${lawyer.profilePicture != null ? lawyer.profilePicture : '/uploads/blank_profile.jpg'}"
+           alt="Profile Picture"
+           class="rounded-full border"
+           style="width: 100px; height: 100px;"/>
+      <div>
+        <p><strong>Email:</strong> <span th:text="${lawyer.email}"></span></p>
+        <p><strong>Specialization:</strong> <span th:text="${lawyer.specialization}"></span></p>
+        <p><strong>Status:</strong>
+          <span class="px-2 py-1 rounded text-white"
+                th:classappend="${lawyer.status == 'PENDING'} ? 'bg-yellow-500' :
+                                (${lawyer.status == 'ACCEPTED'} ? 'bg-green-600' : 'bg-red-600')"
+                th:text="${lawyer.status}">PENDING</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pending Requests -->
+  <section>
+    <h2 class="text-xl font-bold mb-4">Pending Client Requests</h2>
+    <div th:if="${#lists.isEmpty(pendingRequests)}" class="text-gray-500">No pending requests</div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" th:each="request : ${pendingRequests}">
+      <div class="bg-white p-4 rounded shadow">
+        <h3 class="font-semibold text-lg" th:text="${request.clientName}"></h3>
+        <p class="text-gray-600 mt-2" th:text="${request.requestDescription}"></p>
+        <p class="text-sm mt-2 text-gray-500">Category: <span th:text="${request.category}"></span></p>
+        <p class="text-sm mt-1 text-gray-500">Priority: <span th:text="${request.priority}"></span></p>
+
+        <div class="flex space-x-2 mt-4">
+          <form th:action="@{/requests/accept}" method="post">
+            <input type="hidden" name="requestId" th:value="${request.id}"/>
+            <button class="px-4 py-2 bg-green-600 text-white rounded">Accept</button>
+          </form>
+          <form th:action="@{/requests/decline}" method="post">
+            <input type="hidden" name="requestId" th:value="${request.id}"/>
+            <button class="px-4 py-2 bg-red-600 text-white rounded">Decline</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Toggle dropdown
+  document.addEventListener("DOMContentLoaded", function () {
+    const btn = document.getElementById("profileDropdownButton");
+    const menu = document.getElementById("profileDropdownMenu");
+    if (btn && menu) {
+      btn.addEventListener("click", () => menu.classList.toggle("hidden"));
+    }
+  });
+</script>
+</body>
+</html>

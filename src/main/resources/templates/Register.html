@@ -246,8 +246,7 @@
         <option value="FEMALE">Female</option>
     </select>
 </div>
-          
-<!-- Role Selection -->
+ <!-- Role Selection -->
 <div class="form-group">
     <label for="role">Register As *</label>
     <select id="role" name="role" required>
@@ -257,28 +256,54 @@
     </select>
     <div class="error-message" id="roleError"></div>
 </div>
-<!-- Add this below the Role Selection dropdown -->
+
+<!-- Lawyer Document Upload -->
 <div class="form-group" id="lawyerDocDiv" style="display: none;">
     <label for="lawyerDoc">Upload Lawyer Document *</label>
     <input type="file" id="lawyerDoc" name="lawyerDoc" accept="application/pdf,image/*">
     <div class="error-message" id="lawyerDocError"></div>
 </div>
 
+<!-- Lawyer Expertise -->
+<div class="form-group" id="expertiseDiv" style="display: none;">
+    <label for="expertise">Area of Expertise *</label>
+    <select id="expertise" name="expertise">
+        <option value="">Select Expertise</option>
+        <option value="Criminal Law">Criminal Law</option>
+        <option value="Family Law">Family Law</option>
+        <option value="Corporate Law">Corporate Law</option>
+        <option value="Civil Law">Civil Law</option>
+        <option value="Intellectual Property">Intellectual Property</option>
+        <option value="Labor Law">Labor Law</option>
+        <option value="Tax Law">Tax Law</option>
+    </select>
+    <div class="error-message" id="expertiseError"></div>
+</div>
+
 <script>
     const roleSelect = document.getElementById('role');
     const lawyerDocDiv = document.getElementById('lawyerDocDiv');
     const lawyerDocInput = document.getElementById('lawyerDoc');
+    const expertiseDiv = document.getElementById('expertiseDiv');
+    const expertiseInput = document.getElementById('expertise');
 
     roleSelect.addEventListener('change', function() {
         if (this.value === 'LAWYER') {
             lawyerDocDiv.style.display = 'block';
-            lawyerDocInput.setAttribute('required', 'required'); // make it required for lawyers
+            lawyerDocInput.setAttribute('required', 'required');
+
+            expertiseDiv.style.display = 'block';
+            expertiseInput.setAttribute('required', 'required');
         } else {
             lawyerDocDiv.style.display = 'none';
             lawyerDocInput.removeAttribute('required');
+
+            expertiseDiv.style.display = 'none';
+            expertiseInput.removeAttribute('required');
         }
     });
 </script>
+
 
             <div class="form-group">
                 <label for="photo">Profile Photo</label>

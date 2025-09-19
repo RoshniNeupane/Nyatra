@@ -1,5 +1,7 @@
 package com.example.demo.service;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -19,7 +21,7 @@ public class UserService implements UserDetailsService {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
-
+    
     public boolean registerUser(Users user) {
         if (userRepository.findByEmail(user.getEmail()) != null) {
             return false;
@@ -40,7 +42,19 @@ public class UserService implements UserDetailsService {
         userRepository.save(user);
         return true;
     }
-
+    public List<Users> searchLawyers(String query) {
+        if (query == null || query.trim().isEmpty()) {
+           
+            return userRepository.findAll()
+                    .stream()
+                    .filter(u -> u.getRole() == Role.LAWYER)
+                    .toList();
+        }
+        return userRepository.searchLawyersByNameOrExpertise(query);
+    }
+    public Users findById(int id) {
+        return userRepository.findById(id).orElse(null);
+    }
     public void registerOAuthUser(Users user) {
         if (userRepository.findByEmail(user.getEmail()) == null) {
             if (user.getProfileImagePath() == null || user.getProfileImagePath().isEmpty()) {
@@ -60,7 +74,7 @@ public class UserService implements UserDetailsService {
     public Users findByEmail(String email) {
         return userRepository.findByEmail(email);
     }
-
+    
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         Users user = userRepository.findByEmail(email);
@@ -71,7 +85,7 @@ public class UserService implements UserDetailsService {
         return org.springframework.security.core.userdetails.User
                 .withUsername(user.getEmail())
                 .password(user.getPassword())
-                .roles(user.getRole().name()) // Maps CLIENT/LAWYER/ADMIN to ROLE_CLIENT etc.
+                .roles(user.getRole().name()) 
                 .build();
     }
 }

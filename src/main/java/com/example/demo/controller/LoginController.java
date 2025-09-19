@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.demo.entity.Role;
 import com.example.demo.entity.Users;
+import com.example.demo.service.LawyerService;
 import com.example.demo.service.UserService;
 
 @Controller
@@ -19,7 +20,8 @@ public class LoginController {
 
     @Autowired
     private UserService userService;
-
+    @Autowired
+    private LawyerService lawyerService;
     @GetMapping("/dashboard")
     public String indexPage(Model model, @AuthenticationPrincipal Object principal) {
         String username = "Guest";
@@ -33,7 +35,6 @@ public class LoginController {
             String email = oauthUser.getAttribute("email");
             user = userService.findByEmail(email);
 
-            // Fallback to attributes if DB user not found (just in case)
             if (user == null) {
                 username = oauthUser.getAttribute("name") != null ? oauthUser.getAttribute("name") : "OAuth User";
                 profilePicUrl = oauthUser.getAttribute("picture") != null ? oauthUser.getAttribute("picture") : "/uploads/blank_profile.jpg";
@@ -44,16 +45,21 @@ public class LoginController {
             username = user.getFullName();
             profilePicUrl = user.getProfileImagePath() != null ? user.getProfileImagePath() : profilePicUrl;
             role = user.getRole() != null ? user.getRole() : Role.CLIENT;
+
+            // ✅ For lawyers, fetch the pending requests
+            if (role == Role.LAWYER) {
+                model.addAttribute("lawyer", user);
+                model.addAttribute("pendingRequests", lawyerService.getPendingRequestsForLawyer(user));
+            }
         }
 
         model.addAttribute("username", username);
         model.addAttribute("profilePicUrl", profilePicUrl);
         model.addAttribute("role", role);
 
-        // Redirect according to role
         if (role == Role.ADMIN) return "adminDashboard";
         else if (role == Role.LAWYER) return "lawyerDashboard";
-        else return "dashboard"; // client
+        else return "dashboard"; 
     }
 
     @GetMapping("/postLogin")
@@ -65,7 +71,7 @@ public class LoginController {
                 .anyMatch(a -> a.getAuthority().equals("ROLE_LAWYER"))) {
             return "redirect:/lawyerDashboard";
         } else {
-            return "redirect:/dashboard"; // client
+            return "redirect:/dashboard"; 
         }
     }
 

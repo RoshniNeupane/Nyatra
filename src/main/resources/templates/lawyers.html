@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lawyer Search Results</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-6">
+
+    <h2 class="text-2xl font-bold mb-4">Search Results for "<span th:text="${searchQuery}"></span>"</h2>
+
+    <!-- Success message -->
+    <div th:if="${successMessage}" class="mb-4 p-3 bg-green-200 text-green-800 rounded">
+        <span th:text="${successMessage}"></span>
+    </div>
+
+    <div th:if="${#lists.isEmpty(lawyers)}">
+        <p class="text-gray-500 italic">No lawyers found.</p>
+    </div>
+
+    <div th:each="lawyer : ${lawyers}" class="p-4 bg-white rounded-lg shadow mb-4 flex items-start space-x-4">
+
+        <!-- Profile Image -->
+        <img th:src="@{${lawyer.profileImagePath}}"
+             alt="Profile Image"
+             class="w-16 h-16 rounded-full object-cover"
+             onerror="this.onerror=null;this.src='/uploads/default-profile.png';" />
+
+        <div class="flex-1">
+
+            <!-- Clickable profile links to request form -->
+            <a th:href="@{/request(lawyerId=${lawyer.id})}" 
+               class="block font-bold text-lg text-blue-600 hover:underline">
+                <span th:text="${lawyer.fullName}">Lawyer Name</span>
+            </a>
+
+            <p class="text-gray-600">Expertise: <span th:text="${lawyer.expertise}"></span></p>
+            <p class="text-gray-500 text-sm">Email: <span th:text="${lawyer.email}"></span></p>
+
+        </div>
+    </div>
+
+</body>
+</html>

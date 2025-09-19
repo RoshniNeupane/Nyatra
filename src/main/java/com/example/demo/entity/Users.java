@@ -36,8 +36,14 @@ public class Users {
 	private String fullName;
 
     private String phoneNumber;
-
-    @NotBlank(message = "Password is required")
+    private String expertise;
+    public String getExpertise() {
+		return expertise;
+	}
+	public void setExpertise(String expertise) {
+		this.expertise = expertise;
+	}
+	@NotBlank(message = "Password is required")
 	@Size(min = 8, message = "Password must be at least 8 characters")
 	@Pattern(regexp = ".*[A-Z].*", message = "Password must contain at least one uppercase letter")
 	@Pattern(regexp = ".*[a-z].*", message = "Password must contain at least one lowercase letter")

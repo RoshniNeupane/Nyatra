@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Request</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(-45deg, #e0e7ff, #f0f4f8, #dbeafe, #e0e7ff);
+            background-size: 400% 400%;
+            animation: gradientShift 25s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .form-container {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(34,197,94,0.4);
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container p-8 rounded-xl shadow-lg w-full max-w-md">
+    <h1 class="text-3xl font-semibold text-center text-gray-800 mb-6">Submit Your Request to <span th:text="${lawyer.fullName}"></span></h1>
+
+    <form th:action="@{/submitRequest}" method="post" enctype="multipart/form-data" class="space-y-5">
+
+        <!-- Hidden lawyer ID -->
+        <input type="hidden" name="lawyerId" th:value="${lawyer.id}" />
+
+        <!-- Your Name -->
+        <div>
+            <label for="user-name" class="block text-gray-700 font-medium mb-1">Your Name</label>
+            <input type="text" id="user-name" name="userName" placeholder="Enter your name" required
+                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 transition">
+        </div>
+
+        <!-- Topic -->
+        <div>
+            <label for="topic" class="block text-gray-700 font-medium mb-1">Topic</label>
+            <input type="text" id="topic" name="topic" placeholder="Enter topic" required
+                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 transition">
+        </div>
+
+        <!-- Request -->
+        <div>
+            <label for="request" class="block text-gray-700 font-medium mb-1">Request Details</label>
+            <textarea id="request" name="request" rows="5" placeholder="Enter your request here..." required
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 transition"></textarea>
+        </div>
+
+        <!-- National ID -->
+        <div>
+            <label for="nid" class="block text-gray-700 font-medium mb-1">Upload National ID</label>
+            <input type="file" id="nid" name="nid" accept=".pdf,.jpg,.jpeg,.png" required
+                   class="w-full text-gray-700">
+        </div>
+
+        <!-- Case File -->
+        <div>
+            <label for="casefile" class="block text-gray-700 font-medium mb-1">Upload Case File</label>
+            <input type="file" id="casefile" name="casefile" accept=".pdf,.jpg,.jpeg,.png" required
+                   class="w-full text-gray-700">
+        </div>
+
+        <!-- Submit Button -->
+        <div>
+            <button type="submit"
+                    class="w-full bg-green-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-green-700 transition-colors">
+                Submit Request
+            </button>
+        </div>
+
+    </form>
+</div>
+
+</body>
+</html>
