@@ -34,13 +34,15 @@ public class LawyerService {
     }
  // Fetch pending requests for a lawyer
     public List<ClientRequest> getPendingRequestsForLawyer(Users lawyer) {
-        return requestRepo.findByLawyerAndStatus(lawyer, "PENDING");
+        // Use lawyer.getId() instead of the whole object
+        return requestRepo.findByLawyerIdAndStatus(lawyer.getId(), "PENDING");
     }
 
-    // Optionally, fetch all requests (previous + pending)
+    // Fetch all requests for a lawyer (optional)
     public List<ClientRequest> getAllRequestsForLawyer(Users lawyer) {
-        return requestRepo.findByLawyer(lawyer);
+        return requestRepo.findByLawyerId(lawyer.getId()); // You might need to create this method
     }
+ 
     public void declineRequest(Long requestId) {
         // You can implement logic to mark as declined
         requestRepo.deleteById(requestId);
