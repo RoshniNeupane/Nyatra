@@ -24,20 +24,25 @@ public class LoginController {
     public String indexPage(Model model, @AuthenticationPrincipal Object principal) {
         String username = "Guest";
         String profilePicUrl = "/uploads/blank_profile.jpg";
-        Role role = Role.CLIENT; // default role
+        Role role = Role.CLIENT;
         Users user = null;
 
         if (principal instanceof UserDetails userDetails) {
             user = userService.findByEmail(userDetails.getUsername());
         } else if (principal instanceof OAuth2User oauthUser) {
             String email = oauthUser.getAttribute("email");
-            if (email == null) email = "oauthuser@example.com";
             user = userService.findByEmail(email);
+
+            // Fallback to attributes if DB user not found (just in case)
+            if (user == null) {
+                username = oauthUser.getAttribute("name") != null ? oauthUser.getAttribute("name") : "OAuth User";
+                profilePicUrl = oauthUser.getAttribute("picture") != null ? oauthUser.getAttribute("picture") : "/uploads/blank_profile.jpg";
+            }
         }
 
         if (user != null) {
             username = user.getFullName();
-            profilePicUrl = (user.getProfileImagePath() != null) ? user.getProfileImagePath() : profilePicUrl;
+            profilePicUrl = user.getProfileImagePath() != null ? user.getProfileImagePath() : profilePicUrl;
             role = user.getRole() != null ? user.getRole() : Role.CLIENT;
         }
 
@@ -45,6 +50,7 @@ public class LoginController {
         model.addAttribute("profilePicUrl", profilePicUrl);
         model.addAttribute("role", role);
 
+        // Redirect according to role
         if (role == Role.ADMIN) return "adminDashboard";
         else if (role == Role.LAWYER) return "lawyerDashboard";
         else return "dashboard"; // client
