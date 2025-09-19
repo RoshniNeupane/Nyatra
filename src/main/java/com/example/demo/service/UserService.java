@@ -1,0 +1,77 @@
+package com.example.demo.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.entity.Role;
+import com.example.demo.entity.Users;
+import com.example.demo.repository.UserRepository;
+
+@Service
+public class UserService implements UserDetailsService {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    public boolean registerUser(Users user) {
+        if (userRepository.findByEmail(user.getEmail()) != null) {
+            return false;
+        }
+
+        // Set default profile picture if none provided
+        if (user.getProfileImagePath() == null || user.getProfileImagePath().isEmpty()) {
+            user.setProfileImagePath("/uploads/blank_profile.jpg");
+        }
+
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+
+        // Default role is CLIENT if not set
+        if (user.getRole() == null) {
+            user.setRole(Role.CLIENT);
+        }
+
+        userRepository.save(user);
+        return true;
+    }
+
+    public void registerOAuthUser(Users user) {
+        if (userRepository.findByEmail(user.getEmail()) == null) {
+            if (user.getProfileImagePath() == null || user.getProfileImagePath().isEmpty()) {
+                user.setProfileImagePath("/uploads/blank_profile.jpg");
+            }
+            
+            if (user.getRole() == null) {
+                user.setRole(Role.CLIENT);
+            }
+
+            user.setPassword(passwordEncoder.encode("oauth_dummy_password"));
+
+            userRepository.save(user);
+        }
+    }
+
+    public Users findByEmail(String email) {
+        return userRepository.findByEmail(email);
+    }
+
+    @Override
+    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+        Users user = userRepository.findByEmail(email);
+        if (user == null) {
+            throw new UsernameNotFoundException("User not found with email: " + email);
+        }
+
+        return org.springframework.security.core.userdetails.User
+                .withUsername(user.getEmail())
+                .password(user.getPassword())
+                .roles(user.getRole().name()) // Maps CLIENT/LAWYER/ADMIN to ROLE_CLIENT etc.
+                .build();
+    }
+}

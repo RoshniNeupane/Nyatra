@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 90%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 550px;
+            height: 90%;
+            
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .form-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form-header h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        input[type="file"] {
+            padding: 12px;
+            border: 2px dashed #e1e5e9;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        input[type="file"]:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        input[type="file"]:focus {
+            border-color: #667eea;
+            border-style: solid;
+        }
+
+        .photo-preview {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .photo-preview img {
+            border: 3px solid #e1e5e9;
+            transition: all 0.3s ease;
+        }
+
+        .photo-preview img:hover {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+     
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none;
+        }
+        @media (max-width: 600px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .form-container {
+                padding: 25px;
+            }
+            
+            .form-header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h1>Create an Account</h1>
+            
+        </div>
+   <form th:action="@{/register}" method="post" th:object="${user}" enctype="multipart/form-data">
+
+            <div class="form-group">
+                
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                    <div class="error-message" id="firstNameError"></div>
+                </div>
+              
+
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required>
+               
+                <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phoneNumber" pattern="^(97|98)\d{8}$" required />
+
+                <div class="error-message" id="phoneError"></div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <input type="password" id="password" name="password" required minlength="6">
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+              
+            </div>
+<div class="form-group">
+    <label for="gender">Gender</label>
+    <select id="gender" name="gender" required>
+        <option value="">Select Gender</option>
+        <option value="MALE">Male</option>
+        <option value="FEMALE">Female</option>
+    </select>
+</div>
+          
+<!-- Role Selection -->
+<div class="form-group">
+    <label for="role">Register As *</label>
+    <select id="role" name="role" required>
+        <option value="">Select Role</option>
+        <option value="CLIENT">Client</option>
+        <option value="LAWYER">Lawyer</option>
+    </select>
+    <div class="error-message" id="roleError"></div>
+</div>
+<!-- Add this below the Role Selection dropdown -->
+<div class="form-group" id="lawyerDocDiv" style="display: none;">
+    <label for="lawyerDoc">Upload Lawyer Document *</label>
+    <input type="file" id="lawyerDoc" name="lawyerDoc" accept="application/pdf,image/*">
+    <div class="error-message" id="lawyerDocError"></div>
+</div>
+
+<script>
+    const roleSelect = document.getElementById('role');
+    const lawyerDocDiv = document.getElementById('lawyerDocDiv');
+    const lawyerDocInput = document.getElementById('lawyerDoc');
+
+    roleSelect.addEventListener('change', function() {
+        if (this.value === 'LAWYER') {
+            lawyerDocDiv.style.display = 'block';
+            lawyerDocInput.setAttribute('required', 'required'); // make it required for lawyers
+        } else {
+            lawyerDocDiv.style.display = 'none';
+            lawyerDocInput.removeAttribute('required');
+        }
+    });
+</script>
+
+            <div class="form-group">
+                <label for="photo">Profile Photo</label>
+                <input type="file" id="photo" name="image" accept="image/*">
+                <div class="photo-preview" id="photoPreview" style="display: none;">
+                    <img id="previewImage" alt="Photo preview" style="max-width: 150px; max-height: 150px; border-radius: 8px; margin-top: 10px; object-fit: cover;">
+                </div>
+               
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms">I agree to the Terms and Conditions *</label>
+                <div class="error-message" id="termsError"></div>
+            </div>
+
+            <button type="submit" class="submit-btn">Create Account</button>
+        </form>
+    </div>
+
+
+   
+</body>
+</html>
