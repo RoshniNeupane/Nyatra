@@ -236,4 +236,8 @@ public class RegistrationController {
         userService.registerUser(user);
         return "redirect:/login";
     }
+    
+    
+
+    
 }

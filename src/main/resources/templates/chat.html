@@ -2,22 +2,38 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>AI Legal Assistant</title>
+    <title>Spring Boot Chatbase</title>
 </head>
 <body>
-    <h1>AI Legal Assistant</h1>
+    <h1>Welcome to Spring Boot Chatbase Page</h1>
+    <p>User ID: <span th:text="${userId}"></span></p>
+    <p>Hash: <span th:text="${hash}"></span></p>
 
-    <form action="#" th:action="@{/ask}" method="get">
-        <input type="text" name="q" placeholder="Ask a question about the Constitution" required>
-        <button type="submit">Ask</button>
-    </form>
-
-    <div th:if="${answer}">
-        <h2>Question:</h2>
-        <p th:text="${question}"></p>
-
-        <h2>Answer:</h2>
-        <p th:text="${answer}"></p>
-    </div>
+    <!-- Chatbase Script -->
+    <script>
+    (function(){
+        if(!window.chatbase || window.chatbase("getState")!=="initialized"){
+            window.chatbase=(...arguments)=>{
+                if(!window.chatbase.q){window.chatbase.q=[]}
+                window.chatbase.q.push(arguments)
+            };
+            window.chatbase=new Proxy(window.chatbase,{
+                get(target,prop){
+                    if(prop==="q"){return target.q}
+                    return (...args)=>target(prop,...args)
+                }
+            })
+        }
+        const onLoad=function(){
+            const script=document.createElement("script");
+            script.src="https://www.chatbase.co/embed.min.js";
+            script.id="H2DEy6EZwSLnH2S5xKAyz";
+            script.domain="www.chatbase.co";
+            document.body.appendChild(script)
+        };
+        if(document.readyState==="complete"){onLoad()}
+        else{window.addEventListener("load",onLoad)}
+    })();
+    </script>
 </body>
 </html>

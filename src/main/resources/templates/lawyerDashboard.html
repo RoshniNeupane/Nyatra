@@ -5,9 +5,13 @@
     <title>Lawyer Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
+            --primary-color: #2f4f4f;
+            --primary-light: #4a6b6b;
+            --primary-dark: #1a3333;
             --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             --whatsapp-green: #25d366;
             --whatsapp-dark-green: #128c7e;
@@ -32,10 +36,110 @@
         }
 
         body {
-            background: var(--primary-gradient);
             font-family: 'Inter', sans-serif;
+            background: var(--primary-gradient);
             min-height: 100vh;
             overflow-x: hidden;
+        }
+
+        /* Enhanced navbar styles */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border: none;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary-color) !important;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .navbar-brand i {
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--text-primary) !important;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem !important;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            margin: 0 0.25rem;
+        }
+
+        .navbar-nav .nav-link:hover {
+            background: rgba(47, 79, 79, 0.1);
+            color: var(--primary-color) !important;
+            transform: translateY(-2px);
+        }
+
+        .profile-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, var(--primary-color), var(--primary-light)) border-box;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(47, 79, 79, 0.3);
+        }
+
+        .dropdown-menu {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: none;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            border-radius: 16px;
+            padding: 1rem 0;
+        }
+
+        .dropdown-item {
+            padding: 0.75rem 1.5rem;
+            color: var(--text-primary);
+            font-weight: 500;
+            border-radius: 8px;
+            margin: 0 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(47, 79, 79, 0.1);
+            color: var(--primary-color);
+        }
+
+        /* Language selector styling */
+        .lang-selector select {
+            background: rgba(248, 249, 250, 0.8);
+            border: 2px solid var(--border-light);
+            border-radius: 12px;
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lang-selector select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: white;
         }
 
         /* Background Animation */
@@ -60,54 +164,72 @@
             66% { transform: scale(0.9) rotate(240deg); }
         }
 
-        .container-fluid {
+        .main-container {
             padding: 1rem;
-            height: 100vh;
+            min-height: calc(100vh - 80px);
             display: flex;
             flex-direction: column;
+            margin-top: 80px; /* Account for fixed navbar */
         }
 
-        /* Header */
-        .header {
+        /* Enhanced Header */
+        .dashboard-header {
             background: var(--card-bg);
             backdrop-filter: blur(20px);
             border-radius: 24px;
-            padding: 2rem;
-            margin-bottom: 1rem;
+            padding: 2.5rem;
+            margin-bottom: 1.5rem;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
             text-align: center;
             border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
         }
 
-        .header h1 {
+        .dashboard-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1), transparent 70%);
+            animation: rotate 15s linear infinite;
+        }
+
+        .dashboard-header h1 {
             background: linear-gradient(135deg, var(--accent-blue), var(--whatsapp-green));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            font-size: 2.5rem;
+            font-size: 3rem;
             font-weight: 700;
             margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
         }
 
-        .header p {
+        .dashboard-header p {
             color: var(--text-secondary);
-            font-size: 1.1rem;
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 1;
         }
 
         /* Main Layout */
         .main-layout {
             display: flex;
-            gap: 1rem;
+            gap: 1.5rem;
             flex: 1;
             min-height: 0;
         }
 
-        /* Sidebar for Requests */
+        /* Enhanced Sidebar */
         .requests-sidebar {
-            width: 280px;
+            width: 320px;
             background: var(--card-bg);
             backdrop-filter: blur(20px);
-            border-radius: 20px;
-            padding: 1rem;
+            border-radius: 24px;
+            padding: 1.5rem;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.2);
             overflow-y: auto;
@@ -115,37 +237,49 @@
         }
 
         .sidebar-section {
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
         }
 
         .sidebar-header {
             display: flex;
             align-items: center;
-            margin-bottom: 0.75rem;
-            padding: 0.5rem;
-            border-radius: 8px;
-            background: var(--glass-bg);
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(248, 250, 252, 0.8));
             backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
         }
+ /* Profile image hover effect */
+      .profile-img {
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+      }
+
+      .profile-img:hover {
+        border-color: #2f4f4f;
+        transform: scale(1.05); /* Adjusted for dropdown button */
+      }
+
+      /* Dropdown transition */
+      .dropdown-menu {
+        transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+      }
 
         .sidebar-icon {
-            width: 24px;
-            height: 24px;
-            border-radius: 6px;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-right: 0.5rem;
-            font-size: 0.8rem;
+            margin-right: 1rem;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
         }
 
         .pending-icon {
             background: linear-gradient(135deg, var(--warning-orange), #f97316);
-            color: white;
-        }
-
-        .accepted-icon {
-            background: linear-gradient(135deg, var(--success-green), #059669);
             color: white;
         }
 
@@ -157,27 +291,41 @@
         .sidebar-title {
             font-weight: 600;
             color: var(--text-primary);
-            font-size: 0.85rem;
+            font-size: 1.1rem;
         }
 
-        /* Compact Request Cards */
+        /* Enhanced Request Cards */
         .request-card {
-            background: white;
-            border-radius: 8px;
-            padding: 0.75rem;
-            margin-bottom: 0.5rem;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-            border-left: 3px solid var(--accent-blue);
-            transition: all 0.2s ease;
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--accent-blue);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .request-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(102, 126, 234, 0.03));
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
 
         .request-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
         }
 
-        .request-card.accepted {
-            border-left-color: var(--success-green);
+        .request-card:hover::before {
+            opacity: 1;
         }
 
         .request-card.rejected {
@@ -185,49 +333,62 @@
         }
 
         .request-card h6 {
-            font-size: 0.8rem;
+            font-size: 1rem;
             font-weight: 600;
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.75rem;
             color: var(--text-primary);
-            line-height: 1.2;
+            line-height: 1.3;
         }
 
         .request-card p {
-            font-size: 0.7rem;
+            font-size: 0.85rem;
             color: var(--text-secondary);
-            margin-bottom: 0.5rem;
-            line-height: 1.3;
+            margin-bottom: 1rem;
+            line-height: 1.4;
             display: -webkit-box;
-            -webkit-line-clamp: 1;
+            -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
 
         .request-info {
-            font-size: 0.65rem;
+            font-size: 0.8rem;
             color: var(--text-secondary);
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .request-info i {
+            margin-right: 0.5rem;
+            color: var(--primary-color);
         }
 
         .request-actions {
             display: flex;
-            gap: 0.3rem;
+            gap: 0.5rem;
             flex-wrap: wrap;
         }
 
         .btn-sm {
-            padding: 0.2rem 0.5rem;
-            font-size: 0.65rem;
-            border-radius: 4px;
+            padding: 0.4rem 1rem;
+            font-size: 0.8rem;
+            border-radius: 8px;
             font-weight: 500;
+            transition: all 0.2s ease;
         }
 
-        /* WhatsApp-style Chat Area */
+        .btn-sm:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Enhanced Chat Area */
         .chat-area {
             flex: 1;
             background: var(--card-bg);
             backdrop-filter: blur(20px);
-            border-radius: 20px;
+            border-radius: 24px;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.2);
             display: flex;
@@ -236,11 +397,12 @@
         }
 
         .chat-header {
-            background: var(--whatsapp-green);
+            background: linear-gradient(135deg, var(--whatsapp-green), var(--whatsapp-dark-green));
             color: white;
-            padding: 1rem 1.5rem;
+            padding: 1.5rem 2rem;
             display: flex;
             align-items: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
         }
 
         .chat-header h4 {
@@ -248,21 +410,22 @@
             font-weight: 600;
             display: flex;
             align-items: center;
+            font-size: 1.4rem;
         }
 
         .chat-header i {
-            margin-right: 0.5rem;
-            font-size: 1.2rem;
+            margin-right: 0.75rem;
+            font-size: 1.5rem;
         }
 
         .chat-body {
             flex: 1;
-            background: #e5ddd5;
+            background: linear-gradient(135deg, #e5ddd5, #f0f0f0);
             background-image: 
-                radial-gradient(circle at 1px 1px, rgba(255,255,255,0.1) 1px, transparent 0);
+                radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0);
             background-size: 20px 20px;
             overflow-y: auto;
-            padding: 1.5rem;
+            padding: 2rem;
             display: flex;
             flex-direction: column;
         }
@@ -271,15 +434,21 @@
             flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 1.5rem;
         }
 
         .client-conversation {
-            background: white;
-            border-radius: 16px;
-            padding: 1.5rem;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: linear-gradient(135deg, #ffffff, #fefefe);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .client-conversation:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
         }
 
         .client-header {
@@ -291,49 +460,43 @@
         }
 
         .client-avatar {
-            width: 56px;
-            height: 56px;
+            width: 64px;
+            height: 64px;
             border-radius: 50%;
-            background: var(--whatsapp-green);
+            background: linear-gradient(135deg, var(--whatsapp-green), var(--whatsapp-dark-green));
             color: white;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 700;
-            font-size: 1.4rem;
+            font-size: 1.6rem;
             margin-right: 1.5rem;
-            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
         }
 
         .client-info h6 {
             margin: 0;
             color: var(--text-primary);
             font-weight: 600;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
         }
 
         .client-info small {
             color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        .client-status {
-            color: var(--success-green);
-            font-size: 0.8rem;
+            font-size: 1rem;
             font-weight: 500;
-            margin-top: 0.25rem;
         }
 
         .message {
             background: var(--whatsapp-light-green);
-            padding: 1rem 1.5rem;
-            border-radius: 18px;
+            padding: 1.25rem 1.75rem;
+            border-radius: 20px;
             max-width: 85%;
             margin-bottom: 1rem;
             position: relative;
-            font-size: 1rem;
-            line-height: 1.4;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            font-size: 1.1rem;
+            line-height: 1.5;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
         }
 
         .message.received {
@@ -349,18 +512,18 @@
         }
 
         .message-time {
-            font-size: 0.75rem;
+            font-size: 0.8rem;
             color: var(--text-secondary);
             margin-top: 0.5rem;
             text-align: right;
-            font-weight: 400;
+            font-weight: 500;
         }
 
         .chat-input {
-            background: white;
-            padding: 1.5rem;
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            padding: 2rem;
             border-top: 2px solid var(--border-light);
-            border-radius: 0 0 20px 20px;
+            border-radius: 0 0 24px 24px;
         }
 
         .input-group {
@@ -371,15 +534,17 @@
 
         .form-select, .form-control {
             border: 2px solid var(--border-light);
-            border-radius: 25px;
+            border-radius: 16px;
             padding: 1rem 1.5rem;
             font-size: 1rem;
-            transition: all 0.2s ease;
+            transition: all 0.3s ease;
+            background: white;
         }
 
         .form-select:focus, .form-control:focus {
             border-color: var(--whatsapp-green);
-            box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.1);
+            box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.1);
+            outline: none;
         }
 
         .form-control {
@@ -387,34 +552,34 @@
         }
 
         .form-select {
-            flex: 0 0 220px;
+            flex: 0 0 240px;
         }
 
         .btn-send {
-            background: var(--whatsapp-green);
+            background: linear-gradient(135deg, var(--whatsapp-green), var(--whatsapp-dark-green));
             border: none;
             color: white;
-            width: 56px;
-            height: 56px;
+            width: 64px;
+            height: 64px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.2s ease;
-            font-size: 1.2rem;
-            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
         }
 
         .btn-send:hover {
-            background: var(--whatsapp-dark-green);
-            transform: scale(1.05);
+            background: linear-gradient(135deg, var(--whatsapp-dark-green), var(--whatsapp-green));
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 12px 35px rgba(37, 211, 102, 0.4);
         }
 
         .no-data {
             text-align: center;
             padding: 4rem 2rem;
             color: var(--text-secondary);
-            font-style: italic;
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -423,57 +588,59 @@
         }
 
         .no-data i {
-            font-size: 4rem;
-            margin-bottom: 1.5rem;
+            font-size: 5rem;
+            margin-bottom: 2rem;
             display: block;
             opacity: 0.3;
+            background: linear-gradient(135deg, var(--text-secondary), var(--border-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .no-data h5 {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
             color: var(--text-primary);
+            font-weight: 600;
         }
 
         .no-data p {
-            font-size: 1rem;
+            font-size: 1.1rem;
             margin: 0;
         }
 
         /* Status badges */
         .status-badge {
-            display: inline-block;
-            padding: 0.2rem 0.5rem;
-            border-radius: 8px;
-            font-size: 0.7rem;
-            font-weight: 500;
-            margin-top: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            padding: 0.4rem 1rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.75rem;
         }
 
         .status-pending {
-            background: rgba(245, 158, 11, 0.1);
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.2));
             color: var(--warning-orange);
-        }
-
-        .status-accepted {
-            background: rgba(16, 185, 129, 0.1);
-            color: var(--success-green);
+            border: 1px solid rgba(245, 158, 11, 0.3);
         }
 
         .status-rejected {
-            background: rgba(239, 68, 68, 0.1);
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.2));
             color: var(--danger-red);
+            border: 1px solid rgba(239, 68, 68, 0.3);
         }
 
         /* Animations */
         .fade-in {
-            animation: fadeInUp 0.6s ease-out forwards;
+            animation: fadeInUp 0.8s ease-out forwards;
         }
 
         @keyframes fadeInUp {
             from {
                 opacity: 0;
-                transform: translateY(20px);
+                transform: translateY(30px);
             }
             to {
                 opacity: 1;
@@ -481,23 +648,28 @@
             }
         }
 
-        /* Scrollbar Styling */
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Enhanced Scrollbar */
         ::-webkit-scrollbar {
-            width: 6px;
+            width: 8px;
         }
 
         ::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.1);
-            border-radius: 3px;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
         }
 
         ::-webkit-scrollbar-thumb {
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 3px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            border-radius: 4px;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: rgba(0, 0, 0, 0.5);
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
         }
 
         /* Responsive */
@@ -508,25 +680,25 @@
             
             .requests-sidebar {
                 width: 100%;
-                max-height: 300px;
+                max-height: 350px;
             }
             
-            .header h1 {
-                font-size: 2rem;
+            .dashboard-header h1 {
+                font-size: 2.5rem;
             }
         }
 
         @media (max-width: 768px) {
-            .container-fluid {
+            .main-container {
                 padding: 0.5rem;
             }
             
-            .header {
-                padding: 1rem;
-                margin-bottom: 0.5rem;
+            .dashboard-header {
+                padding: 1.5rem;
+                margin-bottom: 1rem;
             }
             
-            .requests-sidebar {
+            .requests-sidebar, .chat-area {
                 padding: 1rem;
             }
         }
@@ -534,9 +706,58 @@
 </head>
 <body>
 
-<div class="container-fluid">
-    <!-- Header -->
-    <div class="header fade-in">
+<!-- Enhanced Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container-fluid px-4">
+        <!-- Logo -->
+        <a class="navbar-brand" href="#">
+            <i class="fas fa-balance-scale"></i>
+            Justice Law Firm
+        </a>
+
+        <!-- Toggle button for mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation items -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/lawyer/dashboard">Dashboard</a>
+                </li>
+                
+            </ul>
+
+            <!-- Right side items -->
+            <div class="d-flex align-items-center gap-3">
+                <!-- Language Selector -->
+                <div class="lang-selector">
+                    <select id="languageSelect" class="form-select form-select-sm">
+                        <option value="en">🇬🇧 English</option>
+                        <option value="ne">🇳🇵 Nepali</option>
+                    </select>
+                </div>
+
+               <div class="dropdown">
+    <button class="btn p-0 border-0 bg-transparent dropdown-toggle" type="button" id="profileDropdownButton" data-bs-toggle="dropdown" aria-expanded="false">
+        <img th:src="${profilePicUrl}" alt="Profile" class="profile-img">
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdownButton">
+        <li class="px-3 py-2 border-bottom"><strong th:text="${username} ?: 'Customer'">Customer</strong></li>
+        <li><a class="dropdown-item" th:href="@{/settings}"><i class="fa-solid fa-gear me-2"></i>Settings</a></li>
+        <li><a class="dropdown-item" th:href="@{/logout}"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</a></li>
+    </ul>
+</div>
+
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="main-container">
+    <!-- Enhanced Header -->
+    <div class="dashboard-header fade-in">
         <h1>
             <i class="bi bi-scale"></i>
             Legal Hub Pro
@@ -545,7 +766,7 @@
     </div>
 
     <div class="main-layout">
-        <!-- Requests Sidebar -->
+        <!-- Enhanced Requests Sidebar -->
         <div class="requests-sidebar fade-in">
             <!-- Pending Requests -->
             <div class="sidebar-section">
@@ -566,10 +787,12 @@
                         <h6 th:text="${request.requestTitle}">Request Title</h6>
                         <p th:text="${request.requestDescription}">Description</p>
                         <div class="request-info">
-                            <i class="bi bi-person"></i> <span th:text="${request.clientName}"></span><br>
-                            <i class="bi bi-calendar3"></i> <span th:text="${#temporals.format(request.submittedTime, 'dd/MM/yyyy')}"></span>
+                            <div><i class="bi bi-person"></i> <span th:text="${request.clientName}"></span></div>
+                            <div><i class="bi bi-calendar3"></i> <span th:text="${#temporals.format(request.submittedTime, 'dd/MM/yyyy')}"></span></div>
                         </div>
-                        <div class="status-badge status-pending">Pending</div>
+                        <div class="status-badge status-pending">
+                            <i class="bi bi-hourglass-split me-1"></i>Pending
+                        </div>
                         <div class="request-actions">
                             <a th:href="${request.nidFilePath}" target="_blank" class="btn btn-outline-primary btn-sm">
                                 <i class="bi bi-file-person"></i> NID
@@ -592,15 +815,13 @@
                 </div>
             </div>
 
-
-
-            <!-- Rejected Requests (Compact) -->
+            <!-- Rejected Requests -->
             <div class="sidebar-section">
                 <div class="sidebar-header">
                     <div class="sidebar-icon rejected-icon">
                         <i class="bi bi-x-circle"></i>
                     </div>
-                    <div class="sidebar-title">Rejected</div>
+                    <div class="sidebar-title">Rejected Requests</div>
                 </div>
                 
                 <div th:if="${allRequests != null and !allRequests.isEmpty()}" th:each="request : ${allRequests}">
@@ -608,16 +829,18 @@
                         <div class="request-card rejected">
                             <h6 th:text="${request.requestTitle}">Request Title</h6>
                             <div class="request-info">
-                                <i class="bi bi-person"></i> <span th:text="${request.clientName}"></span>
+                                <div><i class="bi bi-person"></i> <span th:text="${request.clientName}"></span></div>
                             </div>
-                            <div class="status-badge status-rejected">Rejected</div>
+                            <div class="status-badge status-rejected">
+                                <i class="bi bi-x-circle-fill me-1"></i>Rejected
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- WhatsApp-style Chat Area -->
+        <!-- Enhanced WhatsApp-style Chat Area -->
         <div class="chat-area fade-in">
             <div class="chat-header">
                 <h4>
@@ -658,7 +881,7 @@
             <div class="chat-input">
                 <form th:action="@{/sendMessage}" method="post">
                     <div class="input-group">
-                        <select name="clientId" class="form-select" required style="flex: 0 0 200px;">
+                        <select name="clientId" class="form-select" required>
                             <option value="">Select Client...</option>
                             <option th:each="client : ${acceptedClients}" th:value="${client.id}" th:text="${client.name}"></option>
                         </select>
@@ -709,6 +932,84 @@
                     e.target.form.submit();
                 }
             });
+        });
+
+        // Language switcher functionality
+        const languageSelect = document.getElementById('languageSelect');
+        const translations = {
+            en: {
+                dashboard: "Legal Hub Pro",
+                subtitle: "Advanced Case Management & Client Communication Platform",
+                pending: "Pending Requests",
+                rejected: "Rejected Requests",
+                messages: "Client Messages",
+                noConversations: "No Active Conversations",
+                acceptRequests: "Accept client requests to start messaging",
+                selectClient: "Select Client...",
+                typeMessage: "Type your message...",
+                noPending: "No pending requests",
+                viewDocument: "View Document"
+            },
+            ne: {
+                dashboard: "कानुनी हब प्रो",
+                subtitle: "उन्नत केस व्यवस्थापन र ग्राहक संचार प्लेटफर्म",
+                pending: "पेन्डिङ अनुरोधहरू",
+                rejected: "अस्वीकृत अनुरोधहरू",
+                messages: "ग्राहक सन्देशहरू",
+                noConversations: "कुनै सक्रिय वार्तालाप छैन",
+                acceptRequests: "सन्देश सुरु गर्न ग्राहक अनुरोधहरू स्वीकार गर्नुहोस्",
+                selectClient: "ग्राहक छान्नुहोस्...",
+                typeMessage: "आफ्नो सन्देश टाइप गर्नुहोस्...",
+                noPending: "कुनै पेन्डिङ अनुरोध छैन",
+                viewDocument: "कागजात हेर्नुहोस्"
+            }
+        };
+
+        languageSelect.addEventListener('change', (e) => {
+            const lang = e.target.value;
+            const t = translations[lang];
+
+            // Update text content
+            const dashboardTitle = document.querySelector('.dashboard-header h1');
+            if (dashboardTitle) {
+                dashboardTitle.innerHTML = `<i class="bi bi-scale"></i> ${t.dashboard}`;
+            }
+            
+            const subtitle = document.querySelector('.dashboard-header p');
+            if (subtitle) {
+                subtitle.textContent = t.subtitle;
+            }
+
+            // Update sidebar titles
+            const sidebarTitles = document.querySelectorAll('.sidebar-title');
+            if (sidebarTitles[0]) sidebarTitles[0].textContent = t.pending;
+            if (sidebarTitles[1]) sidebarTitles[1].textContent = t.rejected;
+
+            // Update chat header
+            const chatHeader = document.querySelector('.chat-header h4');
+            if (chatHeader) {
+                chatHeader.innerHTML = `<i class="bi bi-chat-dots"></i> ${t.messages}`;
+            }
+
+            // Update no data messages
+            const noDataElements = document.querySelectorAll('.no-data');
+            noDataElements.forEach(element => {
+                const h5 = element.querySelector('h5');
+                const p = element.querySelector('p');
+                if (h5 && h5.textContent.includes('No Active')) {
+                    h5.textContent = t.noConversations;
+                    if (p) p.textContent = t.acceptRequests;
+                } else if (element.textContent.includes('No pending')) {
+                    element.innerHTML = `<i class="bi bi-inbox"></i><div>${t.noPending}</div>`;
+                }
+            });
+
+            // Update form placeholders
+            const selectClient = document.querySelector('select[name="clientId"] option[value=""]');
+            if (selectClient) selectClient.textContent = t.selectClient;
+
+            const messageInput = document.querySelector('input[name="message"]');
+            if (messageInput) messageInput.placeholder = t.typeMessage;
         });
     });
 </script>

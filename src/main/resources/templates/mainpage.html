@@ -66,7 +66,43 @@
     
     <!-- Your existing navbar, hero, PDF sections, footer etc. (keep exactly as in your code) -->
     <!-- Paste your full dashboard HTML content here (all sections) -->
-    
+    async function askAI(prompt) {
+    const response = await fetch('/api/openai/ask?prompt=' + encodeURIComponent(prompt), {
+        method: 'POST'
+    });
+    const text = await response.text();
+    return text;
+}
+
+// Usage:
+askAI("Suggest reply to client about case delay").then(reply => {
+    console.log(reply); // AI response
+});
+<div class="max-w-lg mx-auto bg-white shadow rounded-lg p-4 mt-6">
+  <h2 class="text-xl font-semibold mb-3">AI Legal Assistant 🤖⚖️</h2>
+
+  <!-- Chat Messages -->
+  <div id="chatBox" class="h-64 overflow-y-auto border p-3 rounded bg-gray-50 mb-3">
+    <!-- Messages will appear here -->
+  </div>
+
+  <!-- Input -->
+  <div class="flex">
+    <input 
+      id="userInput"
+      type="text" 
+      placeholder="Ask legal AI..."
+      class="flex-grow border rounded-l px-3 py-2 focus:outline-none"
+    />
+    <button 
+      onclick="sendMessage()"
+      class="bg-blue-600 text-white px-4 rounded-r hover:bg-blue-700"
+    >
+      Send
+    </button>
+  </div>
+</div>
+
     <!-- AI Chat Widget -->
     <div id="aiChatWidget" class="hidden">
       <div id="aiChatHeader">
