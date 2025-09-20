@@ -28,7 +28,7 @@ private UserRepository userRepository;
 				admin.setFullName("Admin");
 				admin.setGender("Female");
 				admin.setPhoneNumber("+9779760010024");
-				admin.setProfileImagePath("/uploads/blank_profile.jpg");
+				admin.setProfileImagePath("/images/blank.jpg");
 				admin.setEmail("admin@gmail.com");
 				admin.setPassword(new BCryptPasswordEncoder().encode("admin123456789"));
 				admin.setRole(Role.ADMIN);

@@ -6,8 +6,10 @@
 //import org.springframework.stereotype.Service;
 //
 //import com.example.demo.entity.ChatMessage;
-//import com.openai.OpenAiService;
-//import com.openai.models.ChatCompletionRequest;
+//import com.theokanning.openai.OpenAiService;
+//import com.theokanning.openai.completion.chat.ChatCompletionRequest;
+//
+//
 //
 //@Service
 //public class OpenAIChatService {

@@ -37,12 +37,13 @@ public class AdminController {
         long lawyerCount = userService.countByRole(Role.LAWYER);
         long clientCount = userService.countByRole(Role.CLIENT);
         List<Users> lawyers = userService.findAllByRole(Role.LAWYER);
+        List<Users>clients=userService.findAllByRole(Role.CLIENT);
         model.addAttribute("username", username);
         model.addAttribute("profilePicUrl", profilePicUrl);
         model.addAttribute("lawyerCount", lawyerCount);
         model.addAttribute("clientCount", clientCount);
         model.addAttribute("lawyers", lawyers);
-
+       model.addAttribute("clients",clients);
         return "adminDashboard";
     }
     @GetMapping("/admin/removeLawyer/{id}")
