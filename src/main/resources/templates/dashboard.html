@@ -8,9 +8,7 @@
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-      
     />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <style>
       :root {
         --primary-color: #2f4f4f;
@@ -296,7 +294,7 @@
         <!-- Logo -->
         <div class="flex items-center nav-item rounded-circle">
           <img src="/uploads/1758379561419_logo.png" alt="Logo" class="h-15 w-20 mr-3 rounded-full">
-          <span class="text-2xl font-bold text-green-800">Nyatra</span>
+          <span class="text-4xl font-bold text-green-800">Nyatra</span>
         </div>
 
         <!-- Right side: search, profile, language -->
@@ -307,7 +305,7 @@
             <input
               type="text"
               name="query"
-              placeholder="Search legal resources..."
+              placeholder="Search respective lawyers"
               class="w-64 px-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:border-gray-800 pr-10"
               th:value="${searchQuery}"
             />
@@ -316,50 +314,67 @@
             </button>
           </form>
 
-          <!-- Profile Dropdown -->
-          <div class="relative nav-item" th:if="${username}">
-            <button id="profileDropdownButton" type="button" class="flex items-center focus:outline-none">
-              <img
-                th:src="${profilePicUrl}"
-                alt="Profile"
-                class="h-10 w-10 rounded-full object-cover border-2 border-gray-300"
-              />
-            </button>
 
             <div
-              id="profileDropdownMenu"
-              class="dropdown-menu hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-1 ring-1 ring-black ring-opacity-5 z-50"
-              aria-labelledby="profileDropdownButton"
+              class="relative nav-item"
+              id="profileDropdownContainer"
+              th:if="${username}"
             >
-              <div class="px-4 py-2 text-sm text-gray-700 font-semibold border-b">
-                <span th:text="${username} ?: 'Customer'">Customer</span>
+              <button
+                id="profileDropdownButton"
+                type="button"
+                class="flex items-center focus:outline-none"
+              >
+                <img
+                  th:src="${profilePicUrl}"
+                  alt="Profile"
+                  class="profile-img rounded-circle object-cover"
+                  style="height: 40px; width: 40px; border-radius: 100%;"
+                />
+              </button>
+
+              <div
+                id="profileDropdownMenu"
+                class="dropdown-menu hidden absolute right-0 mt-2 w-48 bg-white rounded-circle shadow-lg py-1 ring-1 ring-black ring-opacity-5 z-50"
+                aria-labelledby="profileDropdownButton"
+              >
+                <div
+                  class="px-4 py-2 text-sm text-gray-700 font-semibold border-b"
+                >
+                  <span th:text="${username} ?: 'Customer'">Customer</span>
+                </div>
+                <a
+                  th:href="@{/settings}"
+                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                >
+                  <i class="fa-solid fa-gear me-2 w-4 inline-block"></i>Settings
+                </a>
+                <a
+                  th:href="@{/logout}"
+                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                >
+                  <i
+                    class="fa-solid fa-right-from-bracket me-2 w-4 inline-block"
+                  ></i
+                  >Logout
+                </a>
               </div>
-              <a th:href="@{/settings}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                <i class="fa-solid fa-gear me-2 w-4 inline-block"></i>Settings
-              </a>
-              <a th:href="@{/logout}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                <i class="fa-solid fa-right-from-bracket me-2 w-4 inline-block"></i>Logout
-              </a>
+            </div>
+
+            <div class="lang-selector relative">
+              <select
+                id="languageSelect"
+                class="px-3 py-2 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-[#2F4F4F] cursor-pointer"
+                style="background-color: #f8f9fa"
+              >
+                <option value="en">🇬🇧 English</option>
+                <option value="ne">🇳🇵 Nepali</option>
+              </select>
             </div>
           </div>
-
-          <!-- Language Selector -->
-          <div class="lang-selector relative">
-            <select
-              id="languageSelect"
-              class="px-3 py-2 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-gray-800 cursor-pointer"
-              style="background-color: #f8f9fa"
-            >
-              <option value="en">🇬🇧 English</option>
-              <option value="ne">🇳🇵 Nepali</option>
-            </select>
-          </div>
-
         </div>
       </div>
-    </div>
-  </nav>
-
+    </nav>
 
     <section
       class="hero-bg relative h-96 flex items-center justify-center text-white"
@@ -567,35 +582,7 @@
         </div>
       </div>
     </section>
-<p>User ID: <span th:text="${userId}"></span></p>
-    <p>Hash: <span th:text="${hash}"></span></p>
 
-    <!-- Chatbase Script -->
-    <script>
-    (function(){
-        if(!window.chatbase || window.chatbase("getState")!=="initialized"){
-            window.chatbase=(...arguments)=>{
-                if(!window.chatbase.q){window.chatbase.q=[]}
-                window.chatbase.q.push(arguments)
-            };
-            window.chatbase=new Proxy(window.chatbase,{
-                get(target,prop){
-                    if(prop==="q"){return target.q}
-                    return (...args)=>target(prop,...args)
-                }
-            })
-        }
-        const onLoad=function(){
-            const script=document.createElement("script");
-            script.src="https://www.chatbase.co/embed.min.js";
-            script.id="H2DEy6EZwSLnH2S5xKAyz";
-            script.domain="www.chatbase.co";
-            document.body.appendChild(script)
-        };
-        if(document.readyState==="complete"){onLoad()}
-        else{window.addEventListener("load",onLoad)}
-    })();
-    </script>
     <footer class="bg-[#2F4F4F] text-white">
       <div class="py-6 border-b border-gray-600">
         <div class="max-w-7xl mx-auto px-4 text-center">
@@ -640,7 +627,35 @@
         </div>
       </div>
     </footer>
+<p>User ID: <span th:text="${userId}"></span></p>
+    <p>Hash: <span th:text="${hash}"></span></p>
 
+    <!-- Chatbase Script -->
+    <script>
+    (function(){
+        if(!window.chatbase || window.chatbase("getState")!=="initialized"){
+            window.chatbase=(...arguments)=>{
+                if(!window.chatbase.q){window.chatbase.q=[]}
+                window.chatbase.q.push(arguments)
+            };
+            window.chatbase=new Proxy(window.chatbase,{
+                get(target,prop){
+                    if(prop==="q"){return target.q}
+                    return (...args)=>target(prop,...args)
+                }
+            })
+        }
+        const onLoad=function(){
+            const script=document.createElement("script");
+            script.src="https://www.chatbase.co/embed.min.js";
+            script.id="H2DEy6EZwSLnH2S5xKAyz";
+            script.domain="www.chatbase.co";
+            document.body.appendChild(script)
+        };
+        if(document.readyState==="complete"){onLoad()}
+        else{window.addEventListener("load",onLoad)}
+    })();
+    </script>
     <script>
       // Language switcher functionality
       const languageSelect = document.getElementById("languageSelect");

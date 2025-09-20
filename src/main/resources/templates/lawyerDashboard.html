@@ -142,28 +142,7 @@
             background: white;
         }
 
-        /* Background Animation */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
-                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
-            animation: float 20s ease-in-out infinite;
-            z-index: -1;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: scale(1) rotate(0deg); }
-            33% { transform: scale(1.1) rotate(120deg); }
-            66% { transform: scale(0.9) rotate(240deg); }
-        }
-
+       
         .main-container {
             padding: 1rem;
             min-height: calc(100vh - 80px);
@@ -186,16 +165,7 @@
             overflow: hidden;
         }
 
-        .dashboard-header::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(102, 126, 234, 0.1), transparent 70%);
-            animation: rotate 15s linear infinite;
-        }
+      
 
         .dashboard-header h1 {
             background: linear-gradient(135deg, var(--accent-blue), var(--whatsapp-green));
@@ -295,7 +265,7 @@
         }
 
         /* Enhanced Request Cards */
-        .request-card {
+      /*  .request-card {
             background: linear-gradient(135deg, #ffffff, #f8fafc);
             border-radius: 16px;
             padding: 1.25rem;
@@ -327,7 +297,7 @@
         .request-card:hover::before {
             opacity: 1;
         }
-
+*/
         .request-card.rejected {
             border-left-color: var(--danger-red);
         }
@@ -632,44 +602,11 @@
             border: 1px solid rgba(239, 68, 68, 0.3);
         }
 
-        /* Animations */
-        .fade-in {
-            animation: fadeInUp 0.8s ease-out forwards;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+       
 
         @keyframes rotate {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
-        }
-
-        /* Enhanced Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.05);
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
         }
 
         /* Responsive */
@@ -706,13 +643,12 @@
 </head>
 <body>
 
-<!-- Enhanced Navbar -->
 <nav class="navbar navbar-expand-lg fixed-top">
     <div class="container-fluid px-4">
-        <!-- Logo -->
-        <a class="navbar-brand" img src="/uploads/">
+   
+        <a class="navbar-brand" img src="//uploads/1758379561419_logo.png">
             <i class="fas fa-balance-scale"></i>
-            Justice Law Firm
+            Nyatra
         </a>
 
         <!-- Toggle button for mobile -->
@@ -720,15 +656,7 @@
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <!-- Navigation items -->
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav me-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="/lawyer/dashboard">Dashboard</a>
-                </li>
-                
-            </ul>
-
+       
             <!-- Right side items -->
             <div class="d-flex align-items-center gap-3">
                 <!-- Language Selector -->
@@ -757,17 +685,17 @@
 
 <div class="main-container">
     <!-- Enhanced Header -->
-    <div class="dashboard-header fade-in">
+    <div class="dashboard-header ">
         <h1>
             <i class="bi bi-scale"></i>
-            Legal Hub Pro
+           Welcome to Lawyer Dashboard
         </h1>
-        <p>Advanced Case Management & Client Communication Platform</p>
+        
     </div>
 
     <div class="main-layout">
         <!-- Enhanced Requests Sidebar -->
-        <div class="requests-sidebar fade-in">
+        <div class="requests-sidebar ">
             <!-- Pending Requests -->
             <div class="sidebar-section">
                 <div class="sidebar-header">
@@ -840,8 +768,8 @@
             </div>
         </div>
 
-        <!-- Enhanced WhatsApp-style Chat Area -->
-        <div class="chat-area fade-in">
+       
+        <div class="chat-area ">
             <div class="chat-header">
                 <h4>
                     <i class="bi bi-chat-dots"></i>
@@ -870,7 +798,7 @@
                             <div th:if="${client.lastMessage != null}">
                                 <div class="message received">
                                     <div th:text="${client.lastMessage}">Last message</div>
-                                    <div class="message-time" th:text="${client.timestamp}">timestamp</div>
+                                    
                                 </div>
                             </div>
                         </div>
@@ -969,7 +897,6 @@
             const lang = e.target.value;
             const t = translations[lang];
 
-            // Update text content
             const dashboardTitle = document.querySelector('.dashboard-header h1');
             if (dashboardTitle) {
                 dashboardTitle.innerHTML = `<i class="bi bi-scale"></i> ${t.dashboard}`;
@@ -991,7 +918,6 @@
                 chatHeader.innerHTML = `<i class="bi bi-chat-dots"></i> ${t.messages}`;
             }
 
-            // Update no data messages
             const noDataElements = document.querySelectorAll('.no-data');
             noDataElements.forEach(element => {
                 const h5 = element.querySelector('h5');

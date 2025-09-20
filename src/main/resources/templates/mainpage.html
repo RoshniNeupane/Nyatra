@@ -294,7 +294,7 @@
         <!-- Logo -->
         <div class="flex items-center nav-item rounded-circle">
           <img src="/uploads/1758379561419_logo.png" alt="Logo" class="h-15 w-20 mr-3 rounded-full">
-          <span class="text-2xl font-bold text-green-800">Nyatra</span>
+          <span class="text-4xl font-bold text-green-800">Nyatra</span>
         </div>
 
         <!-- Right side: search, profile, language -->
@@ -305,7 +305,7 @@
             <input
               type="text"
               name="query"
-              placeholder="Search legal resources..."
+              placeholder="Search respective lawyers"
               class="w-64 px-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:border-gray-800 pr-10"
               th:value="${searchQuery}"
             />
@@ -329,7 +329,7 @@
               class="dropdown-menu hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-1 ring-1 ring-black ring-opacity-5 z-50"
               aria-labelledby="profileDropdownButton"
             >
-              <div class="px-4 py-2 text-sm text-gray-700 font-semibold border-b">
+              <div class="px-4 py-2 text-sm text-green-700 font-semibold border-b">
                 <span th:text="${username} ?: 'Customer'">Customer</span>
               </div>
               <a th:href="@{/settings}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
@@ -345,9 +345,8 @@
           <div class="lang-selector relative">
             <select
               id="languageSelect"
-              class="px-3 py-2 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-gray-800 cursor-pointer"
-              style="background-color: #f8f9fa"
-            >
+              class="px-3 py-2 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-green-800 cursor-pointer"
+              style="background-color: #f8f9fa" >
               <option value="en">🇬🇧 English</option>
               <option value="ne">🇳🇵 Nepali</option>
             </select>
