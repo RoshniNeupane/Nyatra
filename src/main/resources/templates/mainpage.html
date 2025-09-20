@@ -9,6 +9,8 @@
             rel="stylesheet"
             href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <style>
         :root {
             --primary-color: #2f4f4f;
@@ -314,32 +316,16 @@
             </button>
           </form>
 
-          <!-- Profile Dropdown -->
-          <div class="relative nav-item" th:if="${username}">
-            <button id="profileDropdownButton" type="button" class="flex items-center focus:outline-none">
-              <img
-                th:src="${profilePicUrl}"
-                alt="Profile"
-                class="h-10 w-10 rounded-full object-cover border-2 border-gray-300"
-              />
-            </button>
+     <li class="nav-item">
+    <a class="btn btn-success" th:href="@{/login}">
+        Login
+    </a>
+</li>
 
-            <div
-              id="profileDropdownMenu"
-              class="dropdown-menu hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-1 ring-1 ring-black ring-opacity-5 z-50"
-              aria-labelledby="profileDropdownButton"
-            >
-              <div class="px-4 py-2 text-sm text-green-700 font-semibold border-b">
-                <span th:text="${username} ?: 'Customer'">Customer</span>
-              </div>
-              <a th:href="@{/settings}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                <i class="fa-solid fa-gear me-2 w-4 inline-block"></i>Settings
-              </a>
-              <a th:href="@{/logout}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
-                <i class="fa-solid fa-right-from-bracket me-2 w-4 inline-block"></i>Logout
-              </a>
-            </div>
-          </div>
+
+       
+</a>
+ </li>
 
           <!-- Language Selector -->
           <div class="lang-selector relative">
@@ -364,7 +350,9 @@
         <h1
                 class="hero-text text-5xl md:text-6xl font-bold mb-4 drop-shadow-lg"
         >
-            Justice Delayed is Justice Denied
+            
+
+
         </h1>
         <p
                 class="hero-text text-xl md:text-2xl font-light drop-shadow-md"
@@ -374,7 +362,6 @@
         </p>
     </div>
 </section>
-
 <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 class="text-3xl font-bold text-center mb-12" style="color: #2f4f4f">
@@ -382,198 +369,321 @@
         </h2>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div
-                    class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade"
-            >
+
+            <!-- 1. Constitution of Nepal -->
+            <div class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade">
                 <div class="pdf-preview h-48">
                     <div class="law-loader">
-                        <svg
-                                class="scales-icon w-16 h-16 text-[#2F4F4F]"
-                                fill="currentColor"
-                                viewBox="0 0 24 24"
-                        >
-                            <path
-                                    d="M12 2L6.5 11h11L12 2zm0 2.84L14.91 9h-5.82L12 4.84zM1 21v2h22v-2H1zm5.5-10C4.57 11 3 12.57 3 14.5S4.57 18 6.5 18 10 16.43 10 14.5 8.43 11 6.5 11zm0 2c.28 0 .5.22.5.5s-.22.5-.5.5-.5-.22-.5-.5.22-.5.5-.5zm11 0c.28 0 .5.22.5.5s-.22.5-.5.5-.5-.22-.5-.5.22-.5.5-.5zm0-2C15.57 11 14 12.57 14 14.5s1.57 3.5 3.5 3.5 3.5-1.57 3.5-3.5-1.57-3.5-3.5-3.5z"
-                            />
+                        <svg class="scales-icon w-16 h-16 text-[#2F4F4F]" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L6.5 11h11L12 2zm0 2.84L14.91 9h-5.82L12 4.84zM1 21v2h22v-2H1zm5.5-10C4.57 11 3 12.57 3 14.5S4.57 18 6.5 18 10 16.43 10 14.5 8.43 11 6.5 11zm0 2c.28 0 .5.22.5.5s-.22.5-.5.5-.5-.22-.5-.5.22-.5.5-.5zm11 0c.28 0 .5.22.5.5s-.22.5-.5.5-.5-.22-.5-.5.22-.5.5-.5zm0-2C15.57 11 14 12.57 14 14.5s1.57 3.5 3.5 3.5 3.5-1.57 3.5-3.5-1.57-3.5-3.5-3.5z"/>
                         </svg>
                         <p class="loading-text">Constitutional Law</p>
-                        <div class="mt-2 flex space-x-1">
-                            <div class="w-8 h-1 bg-[#2F4F4F] rounded animate-pulse"></div>
-                            <div
-                                    class="w-8 h-1 bg-[#4A6B6B] rounded animate-pulse"
-                                    style="animation-delay: 0.2s"
-                            ></div>
-                            <div
-                                    class="w-8 h-1 bg-[#6A8B8B] rounded animate-pulse"
-                                    style="animation-delay: 0.4s"
-                            ></div>
-                        </div>
                     </div>
                 </div>
                 <div class="p-4">
-                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">
-                        Constitutional Law
-                    </h3>
-                    <p class="text-gray-600 text-sm">
-                        Fundamental rights and legal framework
-                    </p>
-                    <a
-                            href="https://ag.gov.np/files/Constitution-of-Nepal_2072_Eng_www.moljpa.gov_.npDate-72_11_16.pdf"
-                            target="_blank"
-                            class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center"
-                    >
+                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">The Constitution of Nepal</h3>
+                    <p class="text-gray-600 text-sm">Fundamental rights and legal framework</p>
+                    <a href="https://ag.gov.np/files/Constitution-of-Nepal_2072_Eng_www.moljpa.gov_.npDate-72_11_16.pdf" target="_blank" class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center">
                         View Document
                     </a>
                 </div>
             </div>
 
-            <div
-                    class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade"
-                    style="animation-delay: 0.1s"
-            >
+            <!-- 2. National Penal Code -->
+            <div class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade" style="animation-delay: 0.1s">
                 <div class="pdf-preview h-48">
                     <div class="law-loader">
-                        <svg
-                                class="gavel-icon w-16 h-16 text-[#2F4F4F]"
-                                fill="currentColor"
-                                viewBox="0 0 24 24"
-                        >
-                            <path
-                                    d="M1 21h12v2H1v-2zM5.24 8.07l2.83-2.83 14.14 14.14-2.83 2.83L5.24 8.07zM12.32 1l5.66 5.66-2.83 2.83-5.66-5.66L12.32 1zM3.83 9.48l5.66 5.66-2.83 2.83L1 12.31l2.83-2.83z"
-                            />
+                        <svg class="gavel-icon w-16 h-16 text-[#2F4F4F]" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M1 21h12v2H1v-2zM5.24 8.07l2.83-2.83 14.14 14.14-2.83 2.83L5.24 8.07zM12.32 1l5.66 5.66-2.83 2.83-5.66-5.66L12.32 1zM3.83 9.48l5.66 5.66-2.83 2.83L1 12.31l2.83-2.83z"/>
                         </svg>
-                        <p class="loading-text">Criminal Law</p>
-                        <div class="mt-2 flex space-x-1">
-                            <div class="w-8 h-1 bg-[#2F4F4F] rounded animate-pulse"></div>
-                            <div
-                                    class="w-8 h-1 bg-[#4A6B6B] rounded animate-pulse"
-                                    style="animation-delay: 0.2s"
-                            ></div>
-                            <div
-                                    class="w-8 h-1 bg-[#6A8B8B] rounded animate-pulse"
-                                    style="animation-delay: 0.4s"
-                            ></div>
-                        </div>
+                        <p class="loading-text">The National Penal (Code) Act, 2017</p>
                     </div>
                 </div>
                 <div class="p-4">
-                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">
-                        Criminal Law
-                    </h3>
+                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">The National Penal (Code) Act, 2017</h3>
                     <p class="text-gray-600 text-sm">Penal codes and procedures</p>
-                    <a
-                            href="https://bwcimplementation.org/sites/default/files/resource/NP_National%20Penal%20Code%20Act_EN.pdf"
-                            target="_blank"
-                            class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center"
-                    >
+                    <a href="https://bwcimplementation.org/sites/default/files/resource/NP_National%20Penal%20Code%20Act_EN.pdf" target="_blank" class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center">
                         View Document
                     </a>
                 </div>
             </div>
 
-            <div
-                    class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade"
-                    style="animation-delay: 0.2s"
-            >
+            <!-- 3. National Civil Code -->
+            <div class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade" style="animation-delay: 0.2s">
                 <div class="pdf-preview h-48">
                     <div class="law-loader">
-                        <svg
-                                class="document-icon w-16 h-16 text-[#2F4F4F]"
-                                fill="currentColor"
-                                viewBox="0 0 24 24"
-                        >
-                            <path
-                                    d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M10,13H8V11H10V13M10,17H8V15H10V17M16,17H11V15H16V17M16,13H11V11H16V13Z"
-                            />
+                        <svg class="document-icon w-16 h-16 text-[#2F4F4F]" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M10,13H8V11H10V13M10,17H8V15H10V17M16,17H11V15H16V17M16,13H11V11H16V13Z"/>
                         </svg>
-                        <p class="loading-text">Civil Law</p>
-                        <div class="mt-2 flex space-x-1">
-                            <div class="w-8 h-1 bg-[#2F4F4F] rounded animate-pulse"></div>
-                            <div
-                                    class="w-8 h-1 bg-[#4A6B6B] rounded animate-pulse"
-                                    style="animation-delay: 0.2s"
-                            ></div>
-                            <div
-                                    class="w-8 h-1 bg-[#6A8B8B] rounded animate-pulse"
-                                    style="animation-delay: 0.4s"
-                            ></div>
-                        </div>
+                        <p class="loading-text">The National Civil (Code) Act, 2017</p>
                     </div>
                 </div>
                 <div class="p-4">
-                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">
-                        Civil Law
-                    </h3>
+                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">The National Civil (Code) Act, 2017</h3>
                     <p class="text-gray-600 text-sm">Property and contract laws</p>
-                    <a
-                            href="https://faolex.fao.org/docs/pdf/nep209663.pdf"
-                            target="_blank"
-                            class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center"
-                    >
+                    <a href="https://faolex.fao.org/docs/pdf/nep209663.pdf" target="_blank" class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center">
                         View Document
                     </a>
                 </div>
             </div>
 
-            <div
-                    class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade"
-                    style="animation-delay: 0.3s"
-            >
+            <!-- 4. Companies Act -->
+            <div class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade" style="animation-delay: 0.3s">
                 <div class="pdf-preview h-48">
                     <div class="law-loader">
-                        <svg
-                                class="building-icon w-16 h-16 text-[#2F4F4F]"
-                                fill="currentColor"
-                                viewBox="0 0 24 24"
-                        >
-                            <path
-                                    d="M5,3V21H11V17.5H13V21H19V3H5M7,5H9V7H7V5M11,5H13V7H11V5M15,5H17V7H15V5M7,9H9V11H7V9M11,9H13V11H11V9M15,9H17V11H15V9M7,13H9V15H7V13M11,13H13V15H11V13M15,13H17V15H15V13M7,17H9V19H7V17M15,17H17V19H15V17Z"
-                            />
+                        <svg class="building-icon w-16 h-16 text-[#2F4F4F]" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M5,3V21H11V17.5H13V21H19V3H5M7,5H9V7H7V5M11,5H13V7H11V5M15,5H17V7H15V5M7,9H9V11H7V9M11,9H13V11H11V9M15,9H17V11H15V9M7,13H9V15H7V13M11,13H13V15H11V13M15,13H17V15H15V13M7,17H9V19H7V17M15,17H17V19H15V17Z"/>
                         </svg>
-                        <p class="loading-text">Corporate Law</p>
-                        <div class="mt-2 flex space-x-1">
-                            <div class="w-8 h-1 bg-[#2F4F4F] rounded animate-pulse"></div>
-                            <div
-                                    class="w-8 h-1 bg-[#4A6B6B] rounded animate-pulse"
-                                    style="animation-delay: 0.2s"
-                            ></div>
-                            <div
-                                    class="w-8 h-1 bg-[#6A8B8B] rounded animate-pulse"
-                                    style="animation-delay: 0.4s"
-                            ></div>
-                        </div>
+                        <p class="loading-text">The Companies Act, 2063</p>
                     </div>
                 </div>
                 <div class="p-4">
-                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">
-                        Corporate Law
-                    </h3>
-                    <p class="text-gray-600 text-sm">
-                        Business and commercial regulations
-                    </p>
-                    <a
-                            href="https://admin.theiguides.org/Media/Documents/CompanyAct2006.pdf"
-                            target="_blank"
-                            class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center"
-                    >
+                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">The Companies Act, 2063</h3>
+                    <p class="text-gray-600 text-sm">Business and commercial regulations</p>
+                    <a href="https://admin.theiguides.org/Media/Documents/CompanyAct2006.pdf" target="_blank" class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center">
                         View Document
                     </a>
                 </div>
             </div>
+
+            <!-- 5. Labour Act -->
+            <div class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade" style="animation-delay: 0.4s">
+                <div class="pdf-preview h-48">
+                    <div class="law-loader">
+                        <svg class="document-icon w-16 h-16 text-[#2F4F4F]" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M10,13H8V11H10V13M10,17H8V15H10V17M16,17H11V15H16V17M16,13H11V11H16V13Z"/>
+                        </svg>
+                        <p class="loading-text">Labour Act, 2074</p>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">Labour Act, 2017 (2074)</h3>
+                    <p class="text-gray-600 text-sm">Employment, workers’ rights, and labor regulations</p>
+                    <a href="https://www.ilo.org/dyn/natlex/docs/ELECTRONIC/111025/139605/F1967322739/NPL111025.pdf" target="_blank" class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center">
+                        View Document
+                    </a>
+                </div>
+            </div>
+
+            <!-- 6. Income Tax Act -->
+            <div class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade" style="animation-delay: 0.5s">
+                <div class="pdf-preview h-48">
+                    <div class="law-loader">
+                        <svg class="document-icon w-16 h-16 text-[#2F4F4F]" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M10,13H8V11H10V13M10,17H8V15H10V17M16,17H11V15H16V17M16,13H11V11H16V13Z"/>
+                        </svg>
+                        <p class="loading-text">Income Tax Act, 2058</p>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">Income Tax Act, 2058 (2002)</h3>
+                    <p class="text-gray-600 text-sm">Taxation laws, compliance, and procedures</p>
+                    <a href="https://www.ird.gov.np/uploads/files/Income_Tax_Act_2058.pdf" target="_blank" class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center">
+                        View Document
+                    </a>
+                </div>
+            </div>
+
+            <!-- 7. Land Act -->
+            <div class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade" style="animation-delay: 0.6s">
+                <div class="pdf-preview h-48">
+                    <div class="law-loader">
+                        <svg class="land-icon w-16 h-16 text-[#2F4F4F]" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7v13h20V7L12 2zM12 4.25L19 8v11H5V8l7-3.75z"/>
+                        </svg>
+                        <p class="loading-text">Land Act, 1964</p>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">Land Act, 1964 (2021 B.S.)</h3>
+                    <p class="text-gray-600 text-sm">Land ownership, registration, and tenure</p>
+                    <a href="https://www.lawcommission.gov.np/en/archives/828" target="_blank" class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center">
+                        View Document
+                    </a>
+                </div>
+            </div>
+
+            <!-- 8. Environmental Protection Act -->
+            <div class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade" style="animation-delay: 0.7s">
+                <div class="pdf-preview h-48">
+                    <div class="law-loader">
+                        <svg class="leaf-icon w-16 h-16 text-[#2F4F4F]" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C8 6 2 12 2 18a10 10 0 0 0 20 0c0-6-6-12-10-16z"/>
+                        </svg>
+                        <p class="loading-text">Environmental Protection Act, 1997</p>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">Environmental Protection Act, 1997 (2054 B.S.)</h3>
+                    <p class="text-gray-600 text-sm">Environmental conservation and pollution laws</p>
+                    <a href="https://www.nepjol.info/index.php/NJE/article/view/10784" target="_blank" class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center">
+                        View Document
+                    </a>
+                </div>
+            </div>
+
+            <!-- 9. Child Rights Act -->
+            <div class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade" style="animation-delay: 0.8s">
+                <div class="pdf-preview h-48">
+                    <div class="law-loader">
+                        <svg class="child-icon w-16 h-16 text-[#2F4F4F]" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                        <p class="loading-text">Child Rights Act, 1992</p>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">Child Rights Act, 1992 (2049 B.S.)</h3>
+                    <p class="text-gray-600 text-sm">Protection and welfare of children</p>
+                    <a href="https://www.ilo.org/dyn/natlex/docs/ELECTRONIC/71802/83441/F240573360/NPL71802.pdf" target="_blank" class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center">
+                        View Document
+                    </a>
+                </div>
+            </div>
+
+            <!-- 10. Criminal Procedure Code -->
+            <div class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade" style="animation-delay: 0.9s">
+                <div class="pdf-preview h-48">
+                    <div class="law-loader">
+                        <svg class="gavel-icon w-16 h-16 text-[#2F4F4F]" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M1 21h12v2H1v-2zM5.24 8.07l2.83-2.83 14.14 14.14-2.83 2.83L5.24 8.07zM12.32 1l5.66 5.66-2.83 2.83-5.66-5.66L12.32 1zM3.83 9.48l5.66 5.66-2.83 2.83L1 12.31l2.83-2.83z"/>
+                        </svg>
+                        <p class="loading-text">Criminal Procedure Code</p>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">Criminal Procedure Code</h3>
+                    <p class="text-gray-600 text-sm">Procedures for criminal justice</p>
+                    <a href="https://bwcimplementation.org/sites/default/files/resource/NP_Criminal%20Procedure%20Code_EN.pdf" target="_blank" class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center">
+                        View Document
+                    </a>
+                </div>
+            </div>
+
+            <!-- 11. RTI Act -->
+            <div class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade" style="animation-delay: 1s">
+                <div class="pdf-preview h-48">
+                    <div class="law-loader">
+                        <svg class="document-icon w-16 h-16 text-[#2F4F4F]" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M10,13H8V11H10V13M10,17H8V15H10V17M16,17H11V15H16V17M16,13H11V11H16V13Z"/>
+                        </svg>
+                        <p class="loading-text">Right to Information Act</p>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">RTI Act, 2007</h3>
+                    <p class="text-gray-600 text-sm">Access to public information</p>
+                    <a href="https://nic.gov.np/files/new_files/rti-act-2007.pdf" target="_blank" class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center">
+                        View Document
+                    </a>
+                </div>
+            </div>
+
+            <!-- 12. Labour Act (Anti-Slavery link) -->
+            <div class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade" style="animation-delay: 1.1s">
+                <div class="pdf-preview h-48">
+                    <div class="law-loader">
+                        <svg class="document-icon w-16 h-16 text-[#2F4F4F]" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M10,13H8V11H10V13M10,17H8V15H10V17M16,17H11V15H16V17M16,13H11V11H16V13Z"/>
+                        </svg>
+                        <p class="loading-text">Labour Act, 2017</p>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">Labour Act, 2017</h3>
+                    <p class="text-gray-600 text-sm">Employment and worker protections</p>
+                    <a href="https://antislaverylaw.ac.uk/wp-content/uploads/2019/08/The-Labour-Act-2017.pdf" target="_blank" class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center">
+                        View Document
+                    </a>
+                </div>
+            </div>
+
+            <!-- 13. NHRC Act -->
+            <div class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade" style="animation-delay: 1.2s">
+                <div class="pdf-preview h-48">
+                    <div class="law-loader">
+                        <svg class="shield-icon w-16 h-16 text-[#2F4F4F]" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L3 7v6c0 5.25 3.75 10 9 10s9-4.75 9-10V7l-9-5z"/>
+                        </svg>
+                        <p class="loading-text">National Human Rights Commission Act</p>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">NHRC Act</h3>
+                    <p class="text-gray-600 text-sm">Human rights governance</p>
+                    <a href="https://www.nhrcnepal.org/uploads/law/National%2BHuman%2BRights%2BCommission%2BAct_%281%29.pdf" target="_blank" class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center">
+                        View Document
+                    </a>
+                </div>
+            </div>
+
+            <!-- 14. Act Relating to Children, 2018 -->
+            <div class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade" style="animation-delay: 1.3s">
+                <div class="pdf-preview h-48">
+                    <div class="law-loader">
+                        <svg class="child-icon w-16 h-16 text-[#2F4F4F]" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                        <p class="loading-text">Children Act, 2018</p>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">Act Relating to Children, 2018</h3>
+                    <p class="text-gray-600 text-sm">Child protection and welfare</p>
+                    <a href="https://www.unicef.org/nepal/sites/unicef.org.nepal/files/2018-12/Act%20Relating%20to%20Children%202018%20-%20Eng%20-%20Revised.pdf" target="_blank" class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center">
+                        View Document
+                    </a>
+                </div>
+            </div>
+
+            <!-- 15. Civil Code (FAO link) -->
+            <div class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade" style="animation-delay: 1.4s">
+                <div class="pdf-preview h-48">
+                    <div class="law-loader">
+                        <svg class="document-icon w-16 h-16 text-[#2F4F4F]" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M10,13H8V11H10V13M10,17H8V15H10V17M16,17H11V15H16V17M16,13H11V11H16V13Z"/>
+                        </svg>
+                        <p class="loading-text">Civil Code</p>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">Civil Code, FAO</h3>
+                    <p class="text-gray-600 text-sm">Civil and property laws</p>
+                    <a href="https://faolex.fao.org/docs/pdf/nep212592.pdf" target="_blank" class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center">
+                        View Document
+                    </a>
+                </div>
+            </div>
+
+            <!-- 16. Prosecution Journal -->
+            <div class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade" style="animation-delay: 1.5s">
+                <div class="pdf-preview h-48">
+                    <div class="law-loader">
+                        <svg class="document-icon w-16 h-16 text-[#2F4F4F]" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M10,13H8V11H10V13M10,17H8V15H10V17M16,17H11V15H16V17M16,13H11V11H16V13Z"/>
+                        </svg>
+                        <p class="loading-text">Prosecution Journal Vol. 4</p>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">Prosecution Journal Vol. 4</h3>
+                    <p class="text-gray-600 text-sm">Judicial publications and guidelines</p>
+                    <a href="https://ag.gov.np/storage/postFile/Prosecution%20Journal%2C%20Vol%204_1544166889.pdf" target="_blank" class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center">
+                        View Document
+                    </a>
+                </div>
+            </div>
+
         </div>
     </div>
 </section>
-
 <footer class="bg-[#2F4F4F] text-white">
     <div class="py-6 border-b border-gray-600">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <p class="text-sm">
-                © 2024 JusticeLaw Firm. All rights reserved. | Protecting Your
-                Rights Since 1995
+             Copyright © 2025, Nepal Laws. All Rights Reserved
             </p>
-            <p class="text-xs mt-2 text-gray-400">
-                Licensed to practice in all jurisdictions
-            </p>
+          
         </div>
     </div>
 
