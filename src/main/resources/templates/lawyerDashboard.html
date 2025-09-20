@@ -1,128 +1,717 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>Lawyer Dashboard</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+    <meta charset="UTF-8">
+    <title>Lawyer Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --whatsapp-green: #25d366;
+            --whatsapp-dark-green: #128c7e;
+            --whatsapp-light-green: #dcf8c6;
+            --accent-blue: #4f46e5;
+            --success-green: #10b981;
+            --danger-red: #ef4444;
+            --warning-orange: #f59e0b;
+            --dark-bg: #0f172a;
+            --light-bg: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-light: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--primary-gradient);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background Animation */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            33% { transform: scale(1.1) rotate(120deg); }
+            66% { transform: scale(0.9) rotate(240deg); }
+        }
+
+        .container-fluid {
+            padding: 1rem;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            background: linear-gradient(135deg, var(--accent-blue), var(--whatsapp-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Main Layout */
+        .main-layout {
+            display: flex;
+            gap: 1rem;
+            flex: 1;
+            min-height: 0;
+        }
+
+        /* Sidebar for Requests */
+        .requests-sidebar {
+            width: 280px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 1rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        .sidebar-section {
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            padding: 0.5rem;
+            border-radius: 8px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+        }
+
+        .sidebar-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .pending-icon {
+            background: linear-gradient(135deg, var(--warning-orange), #f97316);
+            color: white;
+        }
+
+        .accepted-icon {
+            background: linear-gradient(135deg, var(--success-green), #059669);
+            color: white;
+        }
+
+        .rejected-icon {
+            background: linear-gradient(135deg, var(--danger-red), #dc2626);
+            color: white;
+        }
+
+        .sidebar-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+        }
+
+        /* Compact Request Cards */
+        .request-card {
+            background: white;
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-left: 3px solid var(--accent-blue);
+            transition: all 0.2s ease;
+        }
+
+        .request-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .request-card.accepted {
+            border-left-color: var(--success-green);
+        }
+
+        .request-card.rejected {
+            border-left-color: var(--danger-red);
+        }
+
+        .request-card h6 {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .request-card p {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .request-info {
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+        }
+
+        .request-actions {
+            display: flex;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-sm {
+            padding: 0.2rem 0.5rem;
+            font-size: 0.65rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        /* WhatsApp-style Chat Area */
+        .chat-area {
+            flex: 1;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: var(--whatsapp-green);
+            color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .chat-header h4 {
+            margin: 0;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .chat-header i {
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .chat-body {
+            flex: 1;
+            background: #e5ddd5;
+            background-image: 
+                radial-gradient(circle at 1px 1px, rgba(255,255,255,0.1) 1px, transparent 0);
+            background-size: 20px 20px;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .messages-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .client-conversation {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .client-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-light);
+        }
+
+        .client-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--whatsapp-green);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-right: 1.5rem;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        .client-info h6 {
+            margin: 0;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .client-info small {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .client-status {
+            color: var(--success-green);
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 0.25rem;
+        }
+
+        .message {
+            background: var(--whatsapp-light-green);
+            padding: 1rem 1.5rem;
+            border-radius: 18px;
+            max-width: 85%;
+            margin-bottom: 1rem;
+            position: relative;
+            font-size: 1rem;
+            line-height: 1.4;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .message.received {
+            background: white;
+            margin-right: auto;
+            border: 1px solid var(--border-light);
+        }
+
+        .message.sent {
+            background: var(--whatsapp-light-green);
+            margin-left: auto;
+            color: var(--text-primary);
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+            text-align: right;
+            font-weight: 400;
+        }
+
+        .chat-input {
+            background: white;
+            padding: 1.5rem;
+            border-top: 2px solid var(--border-light);
+            border-radius: 0 0 20px 20px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .form-select, .form-control {
+            border: 2px solid var(--border-light);
+            border-radius: 25px;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .form-select:focus, .form-control:focus {
+            border-color: var(--whatsapp-green);
+            box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.1);
+        }
+
+        .form-control {
+            flex: 1;
+        }
+
+        .form-select {
+            flex: 0 0 220px;
+        }
+
+        .btn-send {
+            background: var(--whatsapp-green);
+            border: none;
+            color: white;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-send:hover {
+            background: var(--whatsapp-dark-green);
+            transform: scale(1.05);
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .no-data i {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            opacity: 0.3;
+        }
+
+        .no-data h5 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .no-data p {
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        /* Status badges */
+        .status-badge {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        .status-pending {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning-orange);
+        }
+
+        .status-accepted {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-green);
+        }
+
+        .status-rejected {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger-red);
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .main-layout {
+                flex-direction: column;
+            }
+            
+            .requests-sidebar {
+                width: 100%;
+                max-height: 300px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container-fluid {
+                padding: 0.5rem;
+            }
+            
+            .header {
+                padding: 1rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .requests-sidebar {
+                padding: 1rem;
+            }
+        }
+    </style>
 </head>
-<body class="bg-gray-50">
+<body>
 
-<!-- Navbar -->
-<nav class="bg-white shadow sticky top-0 z-50 border-b">
-  <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
-    <div class="flex items-center">
-      <img src="/uploads/logo.png" alt="Logo" class="h-10 w-10 mr-2"/>
-      <span class="text-2xl font-bold text-[#2F4F4F]">JusticeLaw</span>
+<div class="container-fluid">
+    <!-- Header -->
+    <div class="header fade-in">
+        <h1>
+            <i class="bi bi-scale"></i>
+            Legal Hub Pro
+        </h1>
+        <p>Advanced Case Management & Client Communication Platform</p>
     </div>
 
-    <div
-              class="relative nav-item"
-              id="profileDropdownContainer"
-              th:if="${username}"
-            >
-              <button
-                id="profileDropdownButton"
-                type="button"
-                class="flex items-center focus:outline-none"
-              >
-                <img
-                  th:src="${profilePicUrl}"
-                  alt="Profile"
-                  class="profile-img rounded-circle object-cover"
-                  style="height: 40px; width: 40px; border-radius: 100%;"
-                />
-              </button>
-
-              <div
-                id="profileDropdownMenu"
-                class="dropdown-menu hidden absolute right-0 mt-2 w-48 bg-white rounded-circle shadow-lg py-1 ring-1 ring-black ring-opacity-5 z-50"
-                aria-labelledby="profileDropdownButton"
-              >
-                <div
-                  class="px-4 py-2 text-sm text-gray-700 font-semibold border-b"
-                >
-                  <span th:text="${username} ?: 'Customer'">Customer</span>
+    <div class="main-layout">
+        <!-- Requests Sidebar -->
+        <div class="requests-sidebar fade-in">
+            <!-- Pending Requests -->
+            <div class="sidebar-section">
+                <div class="sidebar-header">
+                    <div class="sidebar-icon pending-icon">
+                        <i class="bi bi-clock"></i>
+                    </div>
+                    <div class="sidebar-title">Pending Requests</div>
                 </div>
-                <a
-                  th:href="@{/settings}"
-                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                >
-                  <i class="fa-solid fa-gear me-2 w-4 inline-block"></i>Settings
-                </a>
-                <a
-                  th:href="@{/logout}"
-                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                >
-                  <i
-                    class="fa-solid fa-right-from-bracket me-2 w-4 inline-block"
-                  ></i
-                  >Logout
-                </a>
-              </div>
+                
+                <div th:if="${pendingRequests == null or pendingRequests.isEmpty()}" class="no-data">
+                    <i class="bi bi-inbox"></i>
+                    <div>No pending requests</div>
+                </div>
+                
+                <div th:if="${pendingRequests != null and !pendingRequests.isEmpty()}" th:each="request : ${pendingRequests}">
+                    <div class="request-card">
+                        <h6 th:text="${request.requestTitle}">Request Title</h6>
+                        <p th:text="${request.requestDescription}">Description</p>
+                        <div class="request-info">
+                            <i class="bi bi-person"></i> <span th:text="${request.clientName}"></span><br>
+                            <i class="bi bi-calendar3"></i> <span th:text="${#temporals.format(request.submittedTime, 'dd/MM/yyyy')}"></span>
+                        </div>
+                        <div class="status-badge status-pending">Pending</div>
+                        <div class="request-actions">
+                            <a th:href="${request.nidFilePath}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                <i class="bi bi-file-person"></i> NID
+                            </a>
+                            <a th:href="${request.caseFilePath}" target="_blank" class="btn btn-outline-secondary btn-sm">
+                                <i class="bi bi-folder2"></i> Case
+                            </a>
+                            <form th:action="@{'/request/' + ${request.id} + '/accept'}" method="post" style="display:inline;">
+                                <button class="btn btn-success btn-sm">
+                                    <i class="bi bi-check"></i>
+                                </button>
+                            </form>
+                            <form th:action="@{'/request/' + ${request.id} + '/reject'}" method="post" style="display:inline;">
+                                <button class="btn btn-danger btn-sm">
+                                    <i class="bi bi-x"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
             </div>
-    </div>
-  </div>
-</nav>
 
-<!-- Dashboard Content -->
-<!--<main class="max-w-6xl mx-auto p-6">
-  <!-- Lawyer Profile -->
-  <!--<section class="bg-white p-6 rounded-lg shadow mb-6">
-    <h2 class="text-xl font-bold mb-4">Welcome, <span th:text="${lawyer.username}">Lawyer</span></h2>
-    <div class="flex items-center space-x-6">
-      <img th:src="${lawyer.profilePicture != null ? lawyer.profilePicture : '/uploads/blank_profile.jpg'}"
-           alt="Profile Picture"
-           class="rounded-full border"
-           style="width: 100px; height: 100px;"/>
-      <div>
-        <p><strong>Email:</strong> <span th:text="${lawyer.email}"></span></p>
-        <p><strong>Specialization:</strong> <span th:text="${lawyer.specialization}"></span></p>
-        <p><strong>Status:</strong>
-          <span class="px-2 py-1 rounded text-white"
-                th:classappend="${lawyer.status == 'PENDING'} ? 'bg-yellow-500' :
-                                (${lawyer.status == 'ACCEPTED'} ? 'bg-green-600' : 'bg-red-600')"
-                th:text="${lawyer.status}">PENDING</span>
-        </p>
-      </div>
-    </div>
-  </section>
 
-  <!-- Pending Requests -->
-  <section>
-    <h2 class="text-xl font-bold mb-4">Pending Client Requests</h2>
-    <div th:if="${#lists.isEmpty(pendingRequests)}" class="text-gray-500">No pending requests</div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" th:each="request : ${pendingRequests}">
-      <div class="bg-white p-4 rounded shadow">
-        <h3 class="font-semibold text-lg" th:text="${request.clientName}"></h3>
-        <p class="text-gray-600 mt-2" th:text="${request.requestDescription}"></p>
-        <p class="text-sm mt-2 text-gray-500">Category: <span th:text="${request.category}"></span></p>
-        <p class="text-sm mt-1 text-gray-500">Priority: <span th:text="${request.priority}"></span></p>
-
-        <div class="flex space-x-2 mt-4">
-          <form th:action="@{/requests/accept}" method="post">
-            <input type="hidden" name="requestId" th:value="${request.id}"/>
-            <button class="px-4 py-2 bg-green-600 text-white rounded">Accept</button>
-          </form>
-          <form th:action="@{/requests/decline}" method="post">
-            <input type="hidden" name="requestId" th:value="${request.id}"/>
-            <button class="px-4 py-2 bg-red-600 text-white rounded">Decline</button>
-          </form>
+            <!-- Rejected Requests (Compact) -->
+            <div class="sidebar-section">
+                <div class="sidebar-header">
+                    <div class="sidebar-icon rejected-icon">
+                        <i class="bi bi-x-circle"></i>
+                    </div>
+                    <div class="sidebar-title">Rejected</div>
+                </div>
+                
+                <div th:if="${allRequests != null and !allRequests.isEmpty()}" th:each="request : ${allRequests}">
+                    <div th:if="${request.status == T(com.example.demo.entity.LawyerStatus).REJECTED}">
+                        <div class="request-card rejected">
+                            <h6 th:text="${request.requestTitle}">Request Title</h6>
+                            <div class="request-info">
+                                <i class="bi bi-person"></i> <span th:text="${request.clientName}"></span>
+                            </div>
+                            <div class="status-badge status-rejected">Rejected</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
-  </section>
-</main>
 
+        <!-- WhatsApp-style Chat Area -->
+        <div class="chat-area fade-in">
+            <div class="chat-header">
+                <h4>
+                    <i class="bi bi-chat-dots"></i>
+                    Client Messages
+                </h4>
+            </div>
+
+            <div class="chat-body">
+                <div th:if="${acceptedClients == null or acceptedClients.isEmpty()}" class="no-data">
+                    <i class="bi bi-chat-square-dots"></i>
+                    <h5>No Active Conversations</h5>
+                    <p>Accept client requests to start messaging</p>
+                </div>
+                
+                <div class="messages-container" th:if="${acceptedClients != null and !acceptedClients.isEmpty()}">
+                    <div th:each="client : ${acceptedClients}">
+                        <div class="client-conversation">
+                            <div class="client-header">
+                                <div class="client-avatar" th:text="${client.name.substring(0,1)}">A</div>
+                                <div class="client-info">
+                                    <h6 th:text="${client.name}">Client Name</h6>
+                                    <small th:text="${client.caseType}">Case Type</small>
+                                </div>
+                            </div>
+                            
+                            <div th:if="${client.lastMessage != null}">
+                                <div class="message received">
+                                    <div th:text="${client.lastMessage}">Last message</div>
+                                    <div class="message-time" th:text="${client.timestamp}">timestamp</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input">
+                <form th:action="@{/sendMessage}" method="post">
+                    <div class="input-group">
+                        <select name="clientId" class="form-select" required style="flex: 0 0 200px;">
+                            <option value="">Select Client...</option>
+                            <option th:each="client : ${acceptedClients}" th:value="${client.id}" th:text="${client.name}"></option>
+                        </select>
+                        <input type="text" name="message" class="form-control" placeholder="Type your message..." required>
+                        <button type="submit" class="btn-send">
+                            <i class="bi bi-send-fill"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-  // Toggle dropdown
-  document.addEventListener("DOMContentLoaded", function () {
-    const btn = document.getElementById("profileDropdownButton");
-    const menu = document.getElementById("profileDropdownMenu");
-    if (btn && menu) {
-      btn.addEventListener("click", () => menu.classList.toggle("hidden"));
-    }
-  });
+    document.addEventListener('DOMContentLoaded', function() {
+        // Auto-scroll chat to bottom
+        const chatBody = document.querySelector('.chat-body');
+        if (chatBody) {
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        // Add fade-in animations to cards
+        const cards = document.querySelectorAll('.request-card, .client-conversation');
+        cards.forEach((card, index) => {
+            card.style.animationDelay = (index * 0.1) + 's';
+            card.classList.add('fade-in');
+        });
+
+        // Form submission handling
+        const messageForm = document.querySelector('.chat-input form');
+        if (messageForm) {
+            messageForm.addEventListener('submit', function(e) {
+                const messageInput = this.querySelector('input[name="message"]');
+                if (messageInput.value.trim() === '') {
+                    e.preventDefault();
+                    messageInput.focus();
+                }
+            });
+        }
+
+        // Auto-resize text inputs
+        const inputs = document.querySelectorAll('input[type="text"]');
+        inputs.forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && e.target.form) {
+                    e.target.form.submit();
+                }
+            });
+        });
+    });
 </script>
+
 </body>
 </html>

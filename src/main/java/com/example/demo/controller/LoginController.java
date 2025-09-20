@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.demo.entity.Role;
 import com.example.demo.entity.Users;
+import com.example.demo.service.ClientRequestService;
 import com.example.demo.service.LawyerService;
 import com.example.demo.service.UserService;
 
@@ -20,8 +21,11 @@ public class LoginController {
 
     @Autowired
     private UserService userService;
+
     @Autowired
-    private LawyerService lawyerService;
+    private ClientRequestService clientRequestService;
+@Autowired
+private LawyerService lawyerService;
     @GetMapping("/dashboard")
     public String indexPage(Model model, @AuthenticationPrincipal Object principal) {
         String username = "Guest";
@@ -46,10 +50,9 @@ public class LoginController {
             profilePicUrl = user.getProfileImagePath() != null ? user.getProfileImagePath() : profilePicUrl;
             role = user.getRole() != null ? user.getRole() : Role.CLIENT;
 
-            // ✅ For lawyers, fetch the pending requests
             if (role == Role.LAWYER) {
                 model.addAttribute("lawyer", user);
-                model.addAttribute("pendingRequests", lawyerService.getPendingRequestsForLawyer(user));
+                model.addAttribute("pendingRequests", clientRequestService.getPendingRequestsForLawyer(user));
             }
         }
 
