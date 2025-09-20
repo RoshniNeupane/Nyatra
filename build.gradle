@@ -28,8 +28,8 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-web'
 	implementation 'com.cloudinary:cloudinary-http44:1.34.0'
 	implementation 'com.itextpdf:itext7-core:7.1.17'
-
-
+implementation 'com.openai:openai-java:0.10.0'
+   implementation 'com.fasterxml.jackson.core:jackson-databind'
 	implementation 'org.thymeleaf.extras:thymeleaf-extras-springsecurity6'
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 	runtimeOnly 'org.postgresql:postgresql'

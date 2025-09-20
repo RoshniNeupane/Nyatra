@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chatbot</title>
+    <script>
+        async function sendMessage() {
+            let question = document.getElementById("user-input").value;
+            let chatHistory = document.getElementById("chat-history");
+
+            let res = await fetch('/chat/ask', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({question: question})
+            });
+            let data = await res.json();
+
+            chatHistory.innerHTML += `<p><b>You:</b> ${question}</p>`;
+            chatHistory.innerHTML += `<p><b>Bot:</b> ${data.answer}</p>`;
+            document.getElementById("user-input").value = "";
+        }
+    </script>
+</head>
+<body>
+    <h2>Ask about Nepal’s Constitution</h2>
+    <div id="chat-history" style="border:1px solid #ccc; height:300px; overflow:auto; padding:10px;"></div>
+    <input type="text" id="user-input" placeholder="Type your question..." style="width:70%;">
+    <button onclick="sendMessage()">Send</button>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Justice Law Firm - Your Legal Partner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Your full existing CSS from before */
+      :root { --primary-color:#2f4f4f; --primary-light:#4a6b6b; --primary-dark:#1a3333; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      body { font-family:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; overflow-x:hidden; }
+      .nav-item { transition: all 0.3s ease; }
+      .nav-item:hover { transform: translateY(-2px); }
+      .search-bar { transition: all 0.4s cubic-bezier(0.4,0,0.2,1); }
+      .search-bar:focus-within { transform: scale(1.02); box-shadow: 0 4px 20px rgba(47,79,79,0.2);}
+      .profile-img { transition: all 0.3s ease; border: 2px solid transparent; }
+      .profile-img:hover { border-color:#2f4f4f; transform: scale(1.05);}
+      .dropdown-menu { transition: opacity 0.2s ease-out, transform 0.2s ease-out; }
+      .hero-text { animation: fadeInUp 1s ease-out; }
+      @keyframes fadeInUp { from {opacity:0; transform:translateY(30px);} to {opacity:1; transform:translateY(0);} }
+      .hero-bg { background: linear-gradient(135deg, rgba(47,79,79,0.95) 0%, rgba(47,79,79,0.7) 100%), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%232F4F4F" width="1200" height="600"/><path fill="%234A6B6B" d="M0 300L50 325L100 300L150 275L200 300L250 325L300 300L350 275L400 300L450 325L500 300L550 275L600 300L650 325L700 300L750 275L800 300L850 325L900 300L950 275L1000 300L1050 325L1100 300L1150 275L1200 300V600H0V300Z"/><g fill="%23ffffff" fill-opacity="0.1"><circle cx="100" cy="100" r="80"/><circle cx="300" cy="200" r="60"/><circle cx="500" cy="150" r="70"/><circle cx="700" cy="180" r="50"/><circle cx="900" cy="120" r="65"/><circle cx="1100" cy="160" r="55"/></g></svg>'); background-size: cover; background-position: center; position: relative; overflow: hidden; }
+      .hero-bg::before { content:""; position:absolute; top:-50%; left:-50%; width:200%; height:200%; background: radial-gradient(circle, transparent, rgba(47,79,79,0.1)); animation: rotate 30s linear infinite;}
+      @keyframes rotate { from {transform:rotate(0deg);} to {transform:rotate(360deg);} }
+      .pdf-card { transition: all 0.4s cubic-bezier(0.4,0,0.2,1); cursor:pointer; background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); }
+      .pdf-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 40px rgba(47,79,79,0.3); }
+      .pdf-preview { transition: all 0.3s ease; position: relative; background: linear-gradient(135deg, #f8f9fa 0%, #e8e9ea 100%); }
+      .pdf-card:hover .pdf-preview { background: linear-gradient(135deg, #ffffff 0%, #f0f1f2 100%); }
+      .law-loader { position: relative; height: 100%; display:flex; flex-direction: column; justify-content:center; align-items:center; padding:20px; }
+      .scales-icon { animation: balance 2s ease-in-out infinite; }
+      @keyframes balance { 0%,100%{transform:rotate(-5deg);} 50%{transform:rotate(5deg);} }
+      .gavel-icon { animation: strike 2s ease-in-out infinite; }
+      @keyframes strike { 0%,100%{transform:rotate(0deg);} 50%{transform:rotate(-30deg);} }
+      .document-icon { animation: flip 2s ease-in-out infinite; }
+      @keyframes flip { 0%,100%{transform:rotateY(0deg);} 50%{transform:rotateY(180deg);} }
+      .building-icon { animation: build 2s ease-in-out infinite; }
+      @keyframes build { 0%,100%{transform:scale(1);} 50%{transform:scale(1.1);} }
+      .loading-text { margin-top:10px; font-size:14px; font-weight:600; color:#2f4f4f; animation: pulse 1.5s ease-in-out infinite;}
+      @keyframes pulse { 0%,100%{opacity:0.7;} 50%{opacity:1;} }
+      .social-icon { transition: all 0.3s ease; }
+      .social-icon:hover { animation: bounce 0.5s ease; color:#4a6b6b; transform:scale(1.2); }
+      @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+      .lang-selector { transition: all 0.3s ease; }
+      .lang-selector:hover { background: rgba(255,255,255,0.1); }
+      .scroll-fade { opacity:0; transform:translateY(20px); transition: all 0.6s ease; }
+      .scroll-fade.visible { opacity:1; transform:translateY(0); }
+      .view-btn { position: relative; overflow:hidden; }
+      .view-btn::before { content:""; position:absolute; top:50%; left:50%; width:0; height:0; border-radius:50%; background: rgba(255,255,255,0.2); transform: translate(-50%,-50%); transition: width 0.6s,height 0.6s; }
+      .view-btn:hover::before { width:300px; height:300px; }
+
+      /* AI Chat Widget Styles */
+      #aiChatWidget { position: fixed; bottom: 20px; right: 20px; width: 300px; max-height: 400px; border:1px solid #2f4f4f; border-radius:8px; background:white; box-shadow:0 4px 20px rgba(0,0,0,0.2); display:flex; flex-direction:column; z-index:1000; }
+      #aiChatHeader { background:#2f4f4f; color:white; padding:8px 12px; font-weight:bold; border-top-left-radius:8px; border-top-right-radius:8px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; }
+      #aiChatBody { flex:1; padding:8px; overflow-y:auto; background:#f8f9fa; }
+      #aiChatInputContainer { display:flex; border-top:1px solid #ccc; }
+      #aiChatInput { flex:1; padding:8px; border:none; outline:none; }
+      #aiChatSend { padding:8px 12px; background:#2f4f4f; color:white; border:none; cursor:pointer; }
+      #aiChatWidget.hidden { display:none; }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    
+    <!-- Your existing navbar, hero, PDF sections, footer etc. (keep exactly as in your code) -->
+    <!-- Paste your full dashboard HTML content here (all sections) -->
+    
+    <!-- AI Chat Widget -->
+    <div id="aiChatWidget" class="hidden">
+      <div id="aiChatHeader">
+        AI Legal Assistant
+        <span id="aiChatClose" class="cursor-pointer">✖</span>
+      </div>
+      <div id="aiChatBody"></div>
+      <div id="aiChatInputContainer">
+        <input id="aiChatInput" type="text" placeholder="Ask a legal question..." />
+        <button id="aiChatSend">Send</button>
+      </div>
+    </div>
+    <button id="aiChatToggle" class="fixed bottom-20 right-20 px-4 py-2 bg-[#2f4f4f] text-white rounded-full shadow-lg">Ask AI</button>
+
+    <script>
+      // Language switcher, scroll fade, profile dropdown, PDF hover (your existing JS)
+      // Paste your full JS code here
+
+      // AI Chat Toggle
+      const aiWidget = document.getElementById('aiChatWidget');
+      const aiToggle = document.getElementById('aiChatToggle');
+      const aiClose = document.getElementById('aiChatClose');
+      const aiSend = document.getElementById('aiChatSend');
+      const aiInput = document.getElementById('aiChatInput');
+      const aiBody = document.getElementById('aiChatBody');
+
+      aiToggle.addEventListener('click',()=>aiWidget.classList.toggle('hidden'));
+      aiClose.addEventListener('click',()=>aiWidget.classList.add('hidden'));
+
+      aiSend.addEventListener('click', async ()=>{
+        const msg = aiInput.value.trim();
+        if(!msg) return;
+        aiBody.innerHTML += `<div style="text-align:right; margin:5px;"><span style="background:#2f4f4f;color:white;padding:4px 8px;border-radius:6px;display:inline-block;">${msg}</span></div>`;
+        aiInput.value='';
+
+        // Call backend /ai/chat if you have Spring Boot endpoint
+        // const response = await fetch('/ai/chat',{method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({message:msg})});
+        // const data = await response.json();
+        // const reply = data.reply||"Sorry, I couldn't process that.";
+
+        // For now placeholder reply:
+        const reply = "This is a placeholder AI response.";
+        aiBody.innerHTML += `<div style="text-align:left; margin:5px;"><span style="background:#f0f0f0;padding:4px 8px;border-radius:6px;display:inline-block;">${reply}</span></div>`;
+        aiBody.scrollTop = aiBody.scrollHeight;
+      });
+
+      aiInput.addEventListener('keypress', function(e){
+        if(e.key==='Enter'){ aiSend.click(); }
+      });
+    </script>
+  </body>
+</html>

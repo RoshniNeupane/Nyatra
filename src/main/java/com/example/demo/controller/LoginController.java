@@ -26,44 +26,76 @@ public class LoginController {
     private ClientRequestService clientRequestService;
 @Autowired
 private LawyerService lawyerService;
-    @GetMapping("/dashboard")
-    public String indexPage(Model model, @AuthenticationPrincipal Object principal) {
-        String username = "Guest";
-        String profilePicUrl = "/uploads/blank_profile.jpg";
-        Role role = Role.CLIENT;
-        Users user = null;
+    
+@GetMapping("/dashboard")
+public String indexPage(Model model, @AuthenticationPrincipal Object principal) {
+    String username = "Guest";
+    String profilePicUrl = "/uploads/blank.jpeg";
+    Users user = null;
+    Role role = Role.CLIENT; 
 
-        if (principal instanceof UserDetails userDetails) {
-            user = userService.findByEmail(userDetails.getUsername());
-        } else if (principal instanceof OAuth2User oauthUser) {
-            String email = oauthUser.getAttribute("email");
-            user = userService.findByEmail(email);
-
-            if (user == null) {
-                username = oauthUser.getAttribute("name") != null ? oauthUser.getAttribute("name") : "OAuth User";
-                profilePicUrl = oauthUser.getAttribute("picture") != null ? oauthUser.getAttribute("picture") : "/uploads/blank_profile.jpg";
-            }
-        }
-
+    if (principal instanceof UserDetails userDetails) {
+        String email = userDetails.getUsername();
+        user = userService.findByEmail(email);
         if (user != null) {
             username = user.getFullName();
-            profilePicUrl = user.getProfileImagePath() != null ? user.getProfileImagePath() : profilePicUrl;
+            profilePicUrl = (user.getProfileImagePath() != null && !user.getProfileImagePath().isEmpty())
+                    ? user.getProfileImagePath()
+                    : profilePicUrl;
             role = user.getRole() != null ? user.getRole() : Role.CLIENT;
-
-            if (role == Role.LAWYER) {
-                model.addAttribute("lawyer", user);
-                model.addAttribute("pendingRequests", clientRequestService.getPendingRequestsForLawyer(user));
-            }
+            System.out.println("Normal user logged in: " + username + ", role: " + role);
+        }
+    } else if (principal instanceof OAuth2User oauthUser) {
+        String email = oauthUser.getAttribute("email");
+        String login = oauthUser.getAttribute("login");
+        username = oauthUser.getAttribute("name");
+        if (username == null) username = login;
+        if (username == null) username = "OAuthUser";
+        if (email == null || email.isEmpty()) {
+            String uniquePart = (login != null) ? login : java.util.UUID.randomUUID().toString().substring(0, 8);
+            email = uniquePart.toLowerCase() + "@oauthuser.com";
         }
 
-        model.addAttribute("username", username);
-        model.addAttribute("profilePicUrl", profilePicUrl);
-        model.addAttribute("role", role);
+        profilePicUrl = oauthUser.getAttribute("picture");
+        if (profilePicUrl == null || profilePicUrl.isEmpty()) {
+            profilePicUrl = oauthUser.getAttribute("avatar_url");
+        }
+        if (profilePicUrl == null || profilePicUrl.isEmpty()) {
+            profilePicUrl = "/uploads/blank_profile.jpg";
+        }
 
-        if (role == Role.ADMIN) return "adminDashboard";
-        else if (role == Role.LAWYER) return "lawyerDashboard";
-        else return "dashboard"; 
+        user = userService.findByEmail(email);
+        if (user == null) {
+            user = new Users();
+            user.setEmail(email);
+            user.setFullName(username);
+            user.setProfileImagePath(profilePicUrl);
+            user.setRole(Role.CLIENT);
+            userService.registerOAuthUser(user);
+            System.out.println("Created new OAuth user: " + username + ", email: " + email);
+        } else {
+            System.out.println("Existing OAuth user logged in: " + username + ", email: " + email);
+        }
+
+        username = user.getFullName();
+        profilePicUrl = user.getProfileImagePath();
+        role = user.getRole() != null ? user.getRole() : Role.CLIENT;
+    } else {
+        System.out.println("Anonymous or unknown principal type");
     }
+
+    boolean isAdmin = role == Role.ADMIN;
+
+    model.addAttribute("username", username);
+    model.addAttribute("profilePicUrl", profilePicUrl);
+    model.addAttribute("isAdmin", isAdmin);
+    model.addAttribute("user", user);
+    model.addAttribute("role", role);
+
+    if (role == Role.ADMIN) return "adminDashboard";
+    else if (role == Role.LAWYER) return "lawyerDashboard";
+    else return "dashboard";
+}
 
     @GetMapping("/postLogin")
     public String postLoginRedirect(Authentication authentication) {
@@ -83,4 +115,10 @@ private LawyerService lawyerService;
         if (error != null) model.addAttribute("error", "Invalid email or password.");
         return "login";
     }
+    
+    @GetMapping("/MainPage")
+    public String getMainpage() {
+    	return "mainpage";
+    }
+    
 }
