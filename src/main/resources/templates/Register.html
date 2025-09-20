@@ -10,195 +10,192 @@
             padding: 0;
             box-sizing: border-box;
         }
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #2F4F4F 0%, #396161 100%);
+    height: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            height: 90%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 30px;
-        }
+.form-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 550px;
+    height: 90%;
+    transform: translateY(0);
+    transition: transform 0.3s ease;
+}
 
-        .form-container {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 25px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            width: 90%;
-            max-width: 550px;
-            height: 90%;
-            
-            transform: translateY(0);
-            transition: transform 0.3s ease;
-        }
+.form-container:hover {
+    transform: translateY(-5px);
+}
 
-        .form-container:hover {
-            transform: translateY(-5px);
-        }
+.form-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
 
-        .form-header {
-            text-align: center;
-            margin-bottom: 25px;
-        }
+.form-header h1 {
+    color: #333;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #2F4F4F, #396161);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
 
-        .form-header h1 {
-            color: #333;
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
+.form-header p {
+    color: #666;
+    font-size: 1.1em;
+}
 
-        .form-header p {
-            color: #666;
-            font-size: 1.1em;
-        }
+.form-group {
+    margin-bottom: 25px;
+    position: relative;
+}
 
-        .form-group {
-            margin-bottom: 25px;
-            position: relative;
-        }
+.form-row {
+    display: flex;
+    gap: 15px;
+}
 
-        .form-row {
-            display: flex;
-            gap: 15px;
-        }
+.form-row .form-group {
+    flex: 1;
+}
 
-        .form-row .form-group {
-            flex: 1;
-        }
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 600;
+    font-size: 0.95em;
+}
 
-        label {
-            display: block;
-            margin-bottom: 8px;
-            color: #333;
-            font-weight: 600;
-            font-size: 0.95em;
-        }
+input, select, textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e1e5e9;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.8);
+}
 
-        input, select, textarea {
-            width: 100%;
-            padding: 15px;
-            border: 2px solid #e1e5e9;
-            border-radius: 12px;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            background: rgba(255, 255, 255, 0.8);
-        }
+input[type="file"] {
+    padding: 12px;
+    border: 2px dashed #e1e5e9;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
 
-        input[type="file"] {
-            padding: 12px;
-            border: 2px dashed #e1e5e9;
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
+input[type="file"]:hover {
+    border-color: #2F4F4F;
+    background: rgba(47, 79, 79, 0.05);
+}
 
-        input[type="file"]:hover {
-            border-color: #667eea;
-            background: rgba(102, 126, 234, 0.05);
-        }
+input[type="file"]:focus {
+    border-color: #2F4F4F;
+    border-style: solid;
+}
 
-        input[type="file"]:focus {
-            border-color: #667eea;
-            border-style: solid;
-        }
+.photo-preview {
+    text-align: center;
+    margin-top: 15px;
+}
 
-        .photo-preview {
-            text-align: center;
-            margin-top: 15px;
-        }
+.photo-preview img {
+    border: 3px solid #e1e5e9;
+    transition: all 0.3s ease;
+}
 
-        .photo-preview img {
-            border: 3px solid #e1e5e9;
-            transition: all 0.3s ease;
-        }
+.photo-preview img:hover {
+    border-color: #2F4F4F;
+    transform: scale(1.05);
+}
 
-        .photo-preview img:hover {
-            border-color: #667eea;
-            transform: scale(1.05);
-        }
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #2F4F4F;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(47, 79, 79, 0.1);
+    transform: translateY(-2px);
+}
 
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            border-color: #667eea;
-            background: white;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-            transform: translateY(-2px);
-        }
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
 
-     
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
 
-        .checkbox-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: 20px;
-        }
+.checkbox-group label {
+    margin: 0;
+    font-weight: normal;
+    cursor: pointer;
+}
 
-        .checkbox-group input[type="checkbox"] {
-            width: auto;
-            margin: 0;
-        }
+.submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #2F4F4F 0%, #396161 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 20px;
+}
 
-        .checkbox-group label {
-            margin: 0;
-            font-weight: normal;
-            cursor: pointer;
-        }
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(47, 79, 79, 0.3);
+}
 
-        .submit-btn {
-            width: 100%;
-            padding: 18px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 18px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-top: 20px;
-        }
+.submit-btn:active {
+    transform: translateY(0);
+}
 
-        .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
-        }
+.error-message {
+    color: #e74c3c;
+    font-size: 0.9em;
+    margin-top: 5px;
+    display: none;
+}
 
-        .submit-btn:active {
-            transform: translateY(0);
-        }
+@media (max-width: 600px) {
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
 
-        .error-message {
-            color: #e74c3c;
-            font-size: 0.9em;
-            margin-top: 5px;
-            display: none;
-        }
-        @media (max-width: 600px) {
-            .form-row {
-                flex-direction: column;
-                gap: 0;
-            }
-            
-            .form-container {
-                padding: 25px;
-            }
-            
-            .form-header h1 {
-                font-size: 2em;
-            }
-        }
-    </style>
+    .form-container {
+        padding: 25px;
+    }
+
+    .form-header h1 {
+        font-size: 2em;
+    }
+}
+</style>
 </head>
 <body>
     <div class="form-container">

@@ -1,157 +1,764 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Justice Law Firm - Your Legal Partner</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
     <style>
-      /* Your full existing CSS from before */
-      :root { --primary-color:#2f4f4f; --primary-light:#4a6b6b; --primary-dark:#1a3333; }
-      * { margin:0; padding:0; box-sizing:border-box; }
-      body { font-family:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; overflow-x:hidden; }
-      .nav-item { transition: all 0.3s ease; }
-      .nav-item:hover { transform: translateY(-2px); }
-      .search-bar { transition: all 0.4s cubic-bezier(0.4,0,0.2,1); }
-      .search-bar:focus-within { transform: scale(1.02); box-shadow: 0 4px 20px rgba(47,79,79,0.2);}
-      .profile-img { transition: all 0.3s ease; border: 2px solid transparent; }
-      .profile-img:hover { border-color:#2f4f4f; transform: scale(1.05);}
-      .dropdown-menu { transition: opacity 0.2s ease-out, transform 0.2s ease-out; }
-      .hero-text { animation: fadeInUp 1s ease-out; }
-      @keyframes fadeInUp { from {opacity:0; transform:translateY(30px);} to {opacity:1; transform:translateY(0);} }
-      .hero-bg { background: linear-gradient(135deg, rgba(47,79,79,0.95) 0%, rgba(47,79,79,0.7) 100%), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%232F4F4F" width="1200" height="600"/><path fill="%234A6B6B" d="M0 300L50 325L100 300L150 275L200 300L250 325L300 300L350 275L400 300L450 325L500 300L550 275L600 300L650 325L700 300L750 275L800 300L850 325L900 300L950 275L1000 300L1050 325L1100 300L1150 275L1200 300V600H0V300Z"/><g fill="%23ffffff" fill-opacity="0.1"><circle cx="100" cy="100" r="80"/><circle cx="300" cy="200" r="60"/><circle cx="500" cy="150" r="70"/><circle cx="700" cy="180" r="50"/><circle cx="900" cy="120" r="65"/><circle cx="1100" cy="160" r="55"/></g></svg>'); background-size: cover; background-position: center; position: relative; overflow: hidden; }
-      .hero-bg::before { content:""; position:absolute; top:-50%; left:-50%; width:200%; height:200%; background: radial-gradient(circle, transparent, rgba(47,79,79,0.1)); animation: rotate 30s linear infinite;}
-      @keyframes rotate { from {transform:rotate(0deg);} to {transform:rotate(360deg);} }
-      .pdf-card { transition: all 0.4s cubic-bezier(0.4,0,0.2,1); cursor:pointer; background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%); }
-      .pdf-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 40px rgba(47,79,79,0.3); }
-      .pdf-preview { transition: all 0.3s ease; position: relative; background: linear-gradient(135deg, #f8f9fa 0%, #e8e9ea 100%); }
-      .pdf-card:hover .pdf-preview { background: linear-gradient(135deg, #ffffff 0%, #f0f1f2 100%); }
-      .law-loader { position: relative; height: 100%; display:flex; flex-direction: column; justify-content:center; align-items:center; padding:20px; }
-      .scales-icon { animation: balance 2s ease-in-out infinite; }
-      @keyframes balance { 0%,100%{transform:rotate(-5deg);} 50%{transform:rotate(5deg);} }
-      .gavel-icon { animation: strike 2s ease-in-out infinite; }
-      @keyframes strike { 0%,100%{transform:rotate(0deg);} 50%{transform:rotate(-30deg);} }
-      .document-icon { animation: flip 2s ease-in-out infinite; }
-      @keyframes flip { 0%,100%{transform:rotateY(0deg);} 50%{transform:rotateY(180deg);} }
-      .building-icon { animation: build 2s ease-in-out infinite; }
-      @keyframes build { 0%,100%{transform:scale(1);} 50%{transform:scale(1.1);} }
-      .loading-text { margin-top:10px; font-size:14px; font-weight:600; color:#2f4f4f; animation: pulse 1.5s ease-in-out infinite;}
-      @keyframes pulse { 0%,100%{opacity:0.7;} 50%{opacity:1;} }
-      .social-icon { transition: all 0.3s ease; }
-      .social-icon:hover { animation: bounce 0.5s ease; color:#4a6b6b; transform:scale(1.2); }
-      @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
-      .lang-selector { transition: all 0.3s ease; }
-      .lang-selector:hover { background: rgba(255,255,255,0.1); }
-      .scroll-fade { opacity:0; transform:translateY(20px); transition: all 0.6s ease; }
-      .scroll-fade.visible { opacity:1; transform:translateY(0); }
-      .view-btn { position: relative; overflow:hidden; }
-      .view-btn::before { content:""; position:absolute; top:50%; left:50%; width:0; height:0; border-radius:50%; background: rgba(255,255,255,0.2); transform: translate(-50%,-50%); transition: width 0.6s,height 0.6s; }
-      .view-btn:hover::before { width:300px; height:300px; }
+        :root {
+            --primary-color: #2f4f4f;
+            --primary-light: #4a6b6b;
+            --primary-dark: #1a3333;
+        }
 
-      /* AI Chat Widget Styles */
-      #aiChatWidget { position: fixed; bottom: 20px; right: 20px; width: 300px; max-height: 400px; border:1px solid #2f4f4f; border-radius:8px; background:white; box-shadow:0 4px 20px rgba(0,0,0,0.2); display:flex; flex-direction:column; z-index:1000; }
-      #aiChatHeader { background:#2f4f4f; color:white; padding:8px 12px; font-weight:bold; border-top-left-radius:8px; border-top-right-radius:8px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; }
-      #aiChatBody { flex:1; padding:8px; overflow-y:auto; background:#f8f9fa; }
-      #aiChatInputContainer { display:flex; border-top:1px solid #ccc; }
-      #aiChatInput { flex:1; padding:8px; border:none; outline:none; }
-      #aiChatSend { padding:8px 12px; background:#2f4f4f; color:white; border:none; cursor:pointer; }
-      #aiChatWidget.hidden { display:none; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+            sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navbar animations */
+        .nav-item {
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .search-bar {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .search-bar:focus-within {
+            transform: scale(1.02);
+            box-shadow: 0 4px 20px rgba(47, 79, 79, 0.2);
+        }
+
+        /* Profile image hover effect */
+        .profile-img {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .profile-img:hover {
+            border-color: #2f4f4f;
+            transform: scale(1.05); /* Adjusted for dropdown button */
+        }
+
+        /* Dropdown transition */
+        .dropdown-menu {
+            transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+        }
+
+        /* Hero section animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-text {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-bg {
+            background: linear-gradient(
+                    135deg,
+                    rgba(47, 79, 79, 0.95) 0%,
+                    rgba(47, 79, 79, 0.7) 100%
+            ),
+            url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%232F4F4F" width="1200" height="600"/><path fill="%234A6B6B" d="M0 300L50 325L100 300L150 275L200 300L250 325L300 300L350 275L400 300L450 325L500 300L550 275L600 300L650 325L700 300L750 275L800 300L850 325L900 300L950 275L1000 300L1050 325L1100 300L1150 275L1200 300V600H0V300Z"/><g fill="%23ffffff" fill-opacity="0.1"><circle cx="100" cy="100" r="80"/><circle cx="300" cy="200" r="60"/><circle cx="500" cy="150" r="70"/><circle cx="700" cy="180" r="50"/><circle cx="900" cy="120" r="65"/><circle cx="1100" cy="160" r="55"/></g></svg>');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, transparent, rgba(47, 79, 79, 0.1));
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* PDF Card animations */
+        .pdf-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .pdf-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(47, 79, 79, 0.3);
+        }
+
+        .pdf-preview {
+            transition: all 0.3s ease;
+            position: relative;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e8e9ea 100%);
+        }
+
+        .pdf-card:hover .pdf-preview {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f1f2 100%);
+        }
+
+        /* Law Type Specific Loading Animations */
+        .law-loader {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .scales-icon {
+            animation: balance 2s ease-in-out infinite;
+        }
+
+        @keyframes balance {
+            0%,
+            100% {
+                transform: rotate(-5deg);
+            }
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        .gavel-icon {
+            animation: strike 2s ease-in-out infinite;
+        }
+
+        @keyframes strike {
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(-30deg);
+            }
+        }
+
+        .document-icon {
+            animation: flip 2s ease-in-out infinite;
+        }
+
+        @keyframes flip {
+            0%,
+            100% {
+                transform: rotateY(0deg);
+            }
+            50% {
+                transform: rotateY(180deg);
+            }
+        }
+
+        .building-icon {
+            animation: build 2s ease-in-out infinite;
+        }
+
+        @keyframes build {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Loading text animation */
+        .loading-text {
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2f4f4f;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Social icons animations */
+        @keyframes bounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            animation: bounce 0.5s ease;
+            color: #4a6b6b;
+            transform: scale(1.2);
+        }
+
+        /* Language selector */
+        .lang-selector {
+            transition: all 0.3s ease;
+        }
+
+        .lang-selector:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Scroll animations */
+        .scroll-fade {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Button styles */
+        .view-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .view-btn::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .view-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
     </style>
-  </head>
-  <body class="bg-gray-50">
-    
-    <!-- Your existing navbar, hero, PDF sections, footer etc. (keep exactly as in your code) -->
-    <!-- Paste your full dashboard HTML content here (all sections) -->
-    async function askAI(prompt) {
-    const response = await fetch('/api/openai/ask?prompt=' + encodeURIComponent(prompt), {
-        method: 'POST'
-    });
-    const text = await response.text();
-    return text;
-}
+</head>
+<body class="bg-gray-50">
+  <nav class="bg-white shadow-lg sticky top-0 z-50 border-b-2 border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        
+        <!-- Logo -->
+        <div class="flex items-center nav-item rounded-circle">
+          <img src="/uploads/1758379561419_logo.png" alt="Logo" class="h-15 w-20 mr-3 rounded-full">
+          <span class="text-2xl font-bold text-green-800">Nyatra</span>
+        </div>
 
-// Usage:
-askAI("Suggest reply to client about case delay").then(reply => {
-    console.log(reply); // AI response
-});
-<div class="max-w-lg mx-auto bg-white shadow rounded-lg p-4 mt-6">
-  <h2 class="text-xl font-semibold mb-3">AI Legal Assistant 🤖⚖️</h2>
+        <!-- Right side: search, profile, language -->
+        <div class="flex items-center space-x-4">
 
-  <!-- Chat Messages -->
-  <div id="chatBox" class="h-64 overflow-y-auto border p-3 rounded bg-gray-50 mb-3">
-    <!-- Messages will appear here -->
-  </div>
+          <!-- Search Bar -->
+          <form th:action="@{/search}" method="get" class="relative">
+            <input
+              type="text"
+              name="query"
+              placeholder="Search legal resources..."
+              class="w-64 px-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:border-gray-800 pr-10"
+              th:value="${searchQuery}"
+            />
+            <button type="submit" class="absolute right-3 top-2.5 text-gray-400 hover:text-gray-800 transition-colors">
+              <i class="fas fa-search"></i>
+            </button>
+          </form>
 
-  <!-- Input -->
-  <div class="flex">
-    <input 
-      id="userInput"
-      type="text" 
-      placeholder="Ask legal AI..."
-      class="flex-grow border rounded-l px-3 py-2 focus:outline-none"
-    />
-    <button 
-      onclick="sendMessage()"
-      class="bg-blue-600 text-white px-4 rounded-r hover:bg-blue-700"
-    >
-      Send
-    </button>
-  </div>
-</div>
+          <!-- Profile Dropdown -->
+          <div class="relative nav-item" th:if="${username}">
+            <button id="profileDropdownButton" type="button" class="flex items-center focus:outline-none">
+              <img
+                th:src="${profilePicUrl}"
+                alt="Profile"
+                class="h-10 w-10 rounded-full object-cover border-2 border-gray-300"
+              />
+            </button>
 
-    <!-- AI Chat Widget -->
-    <div id="aiChatWidget" class="hidden">
-      <div id="aiChatHeader">
-        AI Legal Assistant
-        <span id="aiChatClose" class="cursor-pointer">✖</span>
-      </div>
-      <div id="aiChatBody"></div>
-      <div id="aiChatInputContainer">
-        <input id="aiChatInput" type="text" placeholder="Ask a legal question..." />
-        <button id="aiChatSend">Send</button>
+            <div
+              id="profileDropdownMenu"
+              class="dropdown-menu hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-1 ring-1 ring-black ring-opacity-5 z-50"
+              aria-labelledby="profileDropdownButton"
+            >
+              <div class="px-4 py-2 text-sm text-gray-700 font-semibold border-b">
+                <span th:text="${username} ?: 'Customer'">Customer</span>
+              </div>
+              <a th:href="@{/settings}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                <i class="fa-solid fa-gear me-2 w-4 inline-block"></i>Settings
+              </a>
+              <a th:href="@{/logout}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                <i class="fa-solid fa-right-from-bracket me-2 w-4 inline-block"></i>Logout
+              </a>
+            </div>
+          </div>
+
+          <!-- Language Selector -->
+          <div class="lang-selector relative">
+            <select
+              id="languageSelect"
+              class="px-3 py-2 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-gray-800 cursor-pointer"
+              style="background-color: #f8f9fa"
+            >
+              <option value="en">🇬🇧 English</option>
+              <option value="ne">🇳🇵 Nepali</option>
+            </select>
+          </div>
+
+        </div>
       </div>
     </div>
-    <button id="aiChatToggle" class="fixed bottom-20 right-20 px-4 py-2 bg-[#2f4f4f] text-white rounded-full shadow-lg">Ask AI</button>
+  </nav>
 
+<section
+        class="hero-bg relative h-96 flex items-center justify-center text-white"
+>
+    <div class="text-center z-10 px-4">
+        <h1
+                class="hero-text text-5xl md:text-6xl font-bold mb-4 drop-shadow-lg"
+        >
+            Justice Delayed is Justice Denied
+        </h1>
+        <p
+                class="hero-text text-xl md:text-2xl font-light drop-shadow-md"
+                style="animation-delay: 0.3s"
+        >
+            Your Trusted Legal Partner for Every Challenge
+        </p>
+    </div>
+</section>
+
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-center mb-12" style="color: #2f4f4f">
+            Legal Resources
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div
+                    class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade"
+            >
+                <div class="pdf-preview h-48">
+                    <div class="law-loader">
+                        <svg
+                                class="scales-icon w-16 h-16 text-[#2F4F4F]"
+                                fill="currentColor"
+                                viewBox="0 0 24 24"
+                        >
+                            <path
+                                    d="M12 2L6.5 11h11L12 2zm0 2.84L14.91 9h-5.82L12 4.84zM1 21v2h22v-2H1zm5.5-10C4.57 11 3 12.57 3 14.5S4.57 18 6.5 18 10 16.43 10 14.5 8.43 11 6.5 11zm0 2c.28 0 .5.22.5.5s-.22.5-.5.5-.5-.22-.5-.5.22-.5.5-.5zm11 0c.28 0 .5.22.5.5s-.22.5-.5.5-.5-.22-.5-.5.22-.5.5-.5zm0-2C15.57 11 14 12.57 14 14.5s1.57 3.5 3.5 3.5 3.5-1.57 3.5-3.5-1.57-3.5-3.5-3.5z"
+                            />
+                        </svg>
+                        <p class="loading-text">Constitutional Law</p>
+                        <div class="mt-2 flex space-x-1">
+                            <div class="w-8 h-1 bg-[#2F4F4F] rounded animate-pulse"></div>
+                            <div
+                                    class="w-8 h-1 bg-[#4A6B6B] rounded animate-pulse"
+                                    style="animation-delay: 0.2s"
+                            ></div>
+                            <div
+                                    class="w-8 h-1 bg-[#6A8B8B] rounded animate-pulse"
+                                    style="animation-delay: 0.4s"
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">
+                        Constitutional Law
+                    </h3>
+                    <p class="text-gray-600 text-sm">
+                        Fundamental rights and legal framework
+                    </p>
+                    <a
+                            href="https://ag.gov.np/files/Constitution-of-Nepal_2072_Eng_www.moljpa.gov_.npDate-72_11_16.pdf"
+                            target="_blank"
+                            class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center"
+                    >
+                        View Document
+                    </a>
+                </div>
+            </div>
+
+            <div
+                    class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade"
+                    style="animation-delay: 0.1s"
+            >
+                <div class="pdf-preview h-48">
+                    <div class="law-loader">
+                        <svg
+                                class="gavel-icon w-16 h-16 text-[#2F4F4F]"
+                                fill="currentColor"
+                                viewBox="0 0 24 24"
+                        >
+                            <path
+                                    d="M1 21h12v2H1v-2zM5.24 8.07l2.83-2.83 14.14 14.14-2.83 2.83L5.24 8.07zM12.32 1l5.66 5.66-2.83 2.83-5.66-5.66L12.32 1zM3.83 9.48l5.66 5.66-2.83 2.83L1 12.31l2.83-2.83z"
+                            />
+                        </svg>
+                        <p class="loading-text">Criminal Law</p>
+                        <div class="mt-2 flex space-x-1">
+                            <div class="w-8 h-1 bg-[#2F4F4F] rounded animate-pulse"></div>
+                            <div
+                                    class="w-8 h-1 bg-[#4A6B6B] rounded animate-pulse"
+                                    style="animation-delay: 0.2s"
+                            ></div>
+                            <div
+                                    class="w-8 h-1 bg-[#6A8B8B] rounded animate-pulse"
+                                    style="animation-delay: 0.4s"
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">
+                        Criminal Law
+                    </h3>
+                    <p class="text-gray-600 text-sm">Penal codes and procedures</p>
+                    <a
+                            href="https://bwcimplementation.org/sites/default/files/resource/NP_National%20Penal%20Code%20Act_EN.pdf"
+                            target="_blank"
+                            class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center"
+                    >
+                        View Document
+                    </a>
+                </div>
+            </div>
+
+            <div
+                    class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade"
+                    style="animation-delay: 0.2s"
+            >
+                <div class="pdf-preview h-48">
+                    <div class="law-loader">
+                        <svg
+                                class="document-icon w-16 h-16 text-[#2F4F4F]"
+                                fill="currentColor"
+                                viewBox="0 0 24 24"
+                        >
+                            <path
+                                    d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M10,13H8V11H10V13M10,17H8V15H10V17M16,17H11V15H16V17M16,13H11V11H16V13Z"
+                            />
+                        </svg>
+                        <p class="loading-text">Civil Law</p>
+                        <div class="mt-2 flex space-x-1">
+                            <div class="w-8 h-1 bg-[#2F4F4F] rounded animate-pulse"></div>
+                            <div
+                                    class="w-8 h-1 bg-[#4A6B6B] rounded animate-pulse"
+                                    style="animation-delay: 0.2s"
+                            ></div>
+                            <div
+                                    class="w-8 h-1 bg-[#6A8B8B] rounded animate-pulse"
+                                    style="animation-delay: 0.4s"
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">
+                        Civil Law
+                    </h3>
+                    <p class="text-gray-600 text-sm">Property and contract laws</p>
+                    <a
+                            href="https://faolex.fao.org/docs/pdf/nep209663.pdf"
+                            target="_blank"
+                            class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center"
+                    >
+                        View Document
+                    </a>
+                </div>
+            </div>
+
+            <div
+                    class="pdf-card rounded-lg shadow-xl overflow-hidden scroll-fade"
+                    style="animation-delay: 0.3s"
+            >
+                <div class="pdf-preview h-48">
+                    <div class="law-loader">
+                        <svg
+                                class="building-icon w-16 h-16 text-[#2F4F4F]"
+                                fill="currentColor"
+                                viewBox="0 0 24 24"
+                        >
+                            <path
+                                    d="M5,3V21H11V17.5H13V21H19V3H5M7,5H9V7H7V5M11,5H13V7H11V5M15,5H17V7H15V5M7,9H9V11H7V9M11,9H13V11H11V9M15,9H17V11H15V9M7,13H9V15H7V13M11,13H13V15H11V13M15,13H17V15H15V13M7,17H9V19H7V17M15,17H17V19H15V17Z"
+                            />
+                        </svg>
+                        <p class="loading-text">Corporate Law</p>
+                        <div class="mt-2 flex space-x-1">
+                            <div class="w-8 h-1 bg-[#2F4F4F] rounded animate-pulse"></div>
+                            <div
+                                    class="w-8 h-1 bg-[#4A6B6B] rounded animate-pulse"
+                                    style="animation-delay: 0.2s"
+                            ></div>
+                            <div
+                                    class="w-8 h-1 bg-[#6A8B8B] rounded animate-pulse"
+                                    style="animation-delay: 0.4s"
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-2" style="color: #2f4f4f">
+                        Corporate Law
+                    </h3>
+                    <p class="text-gray-600 text-sm">
+                        Business and commercial regulations
+                    </p>
+                    <a
+                            href="https://admin.theiguides.org/Media/Documents/CompanyAct2006.pdf"
+                            target="_blank"
+                            class="view-btn mt-4 px-4 py-2 bg-[#2F4F4F] text-white rounded-lg hover:bg-[#4A6B6B] transition-colors inline-block text-center"
+                    >
+                        View Document
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-[#2F4F4F] text-white">
+    <div class="py-6 border-b border-gray-600">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-sm">
+                © 2024 JusticeLaw Firm. All rights reserved. | Protecting Your
+                Rights Since 1995
+            </p>
+            <p class="text-xs mt-2 text-gray-400">
+                Licensed to practice in all jurisdictions
+            </p>
+        </div>
+    </div>
+
+    <div class="py-6">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-center space-x-8">
+                <a
+                        href="https://instagram.com"
+                        target="_blank"
+                        class="social-icon text-white text-2xl"
+                >
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a
+                        href="https://facebook.com"
+                        target="_blank"
+                        class="social-icon text-white text-2xl"
+                >
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a
+                        href="https://x.com"
+                        target="_blank"
+                        class="social-icon text-white text-2xl"
+                >
+                    <i class="fab fa-x-twitter"></i>
+                </a>
+            </div>
+            <p class="text-center mt-4 text-sm text-gray-400">
+                Follow us for legal updates and insights
+            </p>
+        </div>
+    </div>
+</footer>
+<p>User ID: <span th:text="${userId}"></span></p>
+    <p>Hash: <span th:text="${hash}"></span></p>
+
+    <!-- Chatbase Script -->
     <script>
-      // Language switcher, scroll fade, profile dropdown, PDF hover (your existing JS)
-      // Paste your full JS code here
-
-      // AI Chat Toggle
-      const aiWidget = document.getElementById('aiChatWidget');
-      const aiToggle = document.getElementById('aiChatToggle');
-      const aiClose = document.getElementById('aiChatClose');
-      const aiSend = document.getElementById('aiChatSend');
-      const aiInput = document.getElementById('aiChatInput');
-      const aiBody = document.getElementById('aiChatBody');
-
-      aiToggle.addEventListener('click',()=>aiWidget.classList.toggle('hidden'));
-      aiClose.addEventListener('click',()=>aiWidget.classList.add('hidden'));
-
-      aiSend.addEventListener('click', async ()=>{
-        const msg = aiInput.value.trim();
-        if(!msg) return;
-        aiBody.innerHTML += `<div style="text-align:right; margin:5px;"><span style="background:#2f4f4f;color:white;padding:4px 8px;border-radius:6px;display:inline-block;">${msg}</span></div>`;
-        aiInput.value='';
-
-        // Call backend /ai/chat if you have Spring Boot endpoint
-        // const response = await fetch('/ai/chat',{method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({message:msg})});
-        // const data = await response.json();
-        // const reply = data.reply||"Sorry, I couldn't process that.";
-
-        // For now placeholder reply:
-        const reply = "This is a placeholder AI response.";
-        aiBody.innerHTML += `<div style="text-align:left; margin:5px;"><span style="background:#f0f0f0;padding:4px 8px;border-radius:6px;display:inline-block;">${reply}</span></div>`;
-        aiBody.scrollTop = aiBody.scrollHeight;
-      });
-
-      aiInput.addEventListener('keypress', function(e){
-        if(e.key==='Enter'){ aiSend.click(); }
-      });
+    (function(){
+        if(!window.chatbase || window.chatbase("getState")!=="initialized"){
+            window.chatbase=(...arguments)=>{
+                if(!window.chatbase.q){window.chatbase.q=[]}
+                window.chatbase.q.push(arguments)
+            };
+            window.chatbase=new Proxy(window.chatbase,{
+                get(target,prop){
+                    if(prop==="q"){return target.q}
+                    return (...args)=>target(prop,...args)
+                }
+            })
+        }
+        const onLoad=function(){
+            const script=document.createElement("script");
+            script.src="https://www.chatbase.co/embed.min.js";
+            script.id="H2DEy6EZwSLnH2S5xKAyz";
+            script.domain="www.chatbase.co";
+            document.body.appendChild(script)
+        };
+        if(document.readyState==="complete"){onLoad()}
+        else{window.addEventListener("load",onLoad)}
+    })();
     </script>
-  </body>
+<script>
+    // Language switcher functionality
+    const languageSelect = document.getElementById("languageSelect");
+    const translations = {
+        en: {
+            slogan: "Justice Delayed is Justice Denied",
+            subtitle: "Your Trusted Legal Partner for Every Challenge",
+            resources: "Legal Resources",
+            constitutional: "Constitutional Law",
+            criminal: "Criminal Law",
+            civil: "Civil Law",
+            corporate: "Corporate Law",
+            view: "View Document",
+            search: "Search legal resources...",
+            constitutionalDesc: "Fundamental rights and legal framework",
+            criminalDesc: "Penal codes and procedures",
+            civilDesc: "Property and contract laws",
+            corporateDesc: "Business and commercial regulations",
+        },
+        ne: {
+            slogan: "न्याय ढिलो भयो भने न्याय नै पाइएन",
+            subtitle: "प्रत्येक चुनौतीका लागि तपाईंको विश्वसनीय कानूनी साझेदार",
+            resources: "कानूनी स्रोतहरू",
+            constitutional: "संवैधानिक कानून",
+            criminal: "फौजदारी कानून",
+            civil: "देवानी कानून",
+            corporate: "कर्पोरेट कानून",
+            view: "कागजात हेर्नुहोस्",
+            search: "कानूनी स्रोतहरू खोज्नुहोस्...",
+            constitutionalDesc: "मौलिक अधिकार र कानूनी संरचना",
+            criminalDesc: "दण्ड संहिता र प्रक्रियाहरू",
+            civilDesc: "सम्पत्ति र करार कानूनहरू",
+            corporateDesc: "व्यापारिक र वाणिज्य नियमहरू",
+        },
+    };
+
+    languageSelect.addEventListener("change", (e) => {
+        const lang = e.target.value;
+        const t = translations[lang];
+
+        document.querySelector(".hero-text").textContent = t.slogan;
+        document.querySelector(".hero-text + p").textContent = t.subtitle;
+        document.querySelector("h2").textContent = t.resources;
+        document.querySelector('input[type="text"]').placeholder = t.search;
+
+        const cards = document.querySelectorAll(".pdf-card");
+        const titles = [t.constitutional, t.criminal, t.civil, t.corporate];
+        const descriptions = [
+            t.constitutionalDesc,
+            t.criminalDesc,
+            t.civilDesc,
+            t.corporateDesc,
+        ];
+
+        cards.forEach((card, index) => {
+            card.querySelector("h3").textContent = titles[index];
+            card.querySelector("p.text-gray-600").textContent =
+                descriptions[index];
+            card.querySelector(".view-btn").textContent = t.view;
+            card.querySelector(".loading-text").textContent = titles[index];
+        });
+    });
+
+    // Scroll animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll(".scroll-fade").forEach((el) => {
+        observer.observe(el);
+    });
+
+    // NEW JAVASCRIPT FOR PROFILE DROPDOWN
+    const profileDropdownContainer = document.getElementById(
+        "profileDropdownContainer"
+    );
+    if (profileDropdownContainer) {
+        const dropdownButton = document.getElementById("profileDropdownButton");
+        const dropdownMenu = document.getElementById("profileDropdownMenu");
+
+        dropdownButton.addEventListener("click", () => {
+            dropdownMenu.classList.toggle("hidden");
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener("click", (event) => {
+            if (!profileDropdownContainer.contains(event.target)) {
+                dropdownMenu.classList.add("hidden");
+            }
+        });
+    }
+
+    // Enhanced hover effect for PDF preview
+    document.querySelectorAll(".pdf-card").forEach((card) => {
+        card.addEventListener("mouseenter", function () {
+            const icon = this.querySelector(
+                ".scales-icon, .gavel-icon, .document-icon, .building-icon"
+            );
+            if (icon) {
+                icon.style.animationDuration = "0.5s";
+            }
+        });
+
+        card.addEventListener("mouseleave", function () {
+            const icon = this.querySelector(
+                ".scales-icon, .gavel-icon, .document-icon, .building-icon"
+            );
+            if (icon) {
+                icon.style.animationDuration = "2s";
+            }
+        });
+    });
+</script>
+</body>
 </html>

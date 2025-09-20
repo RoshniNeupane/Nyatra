@@ -116,7 +116,7 @@ public String indexPage(Model model, @AuthenticationPrincipal Object principal) 
         return "login";
     }
     
-    @GetMapping("/MainPage")
+    @GetMapping("/")
     public String getMainpage() {
     	return "mainpage";
     }
